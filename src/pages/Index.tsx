@@ -5,7 +5,6 @@ import { useAuth } from "@/hooks/useAuth";
 import Navigation from "@/components/Navigation";
 import logo from "@/assets/logo.png";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
 import ProjectCard from "@/components/ProjectCard";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingAdminButton from "@/components/FloatingAdminButton";
@@ -23,9 +22,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import vectorFlower from "@/assets/redesign/Vector.svg";
 import vectorAsterisk from "@/assets/redesign/Vector-1.svg";
 
-import About from "@/components/About";
-import ServiceSteps from "@/components/ServiceSteps";
-import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
 
 interface GridMetadata {
@@ -282,9 +278,6 @@ const Index = () => {
       <main>
         <Hero />
 
-        {/* Services Section */}
-        <Services />
-      
         {/* Portfolio Section */}
         <section id="projects" className="py-16 sm:py-24 relative overflow-hidden" aria-label={t("nav.projects")}>
           {/* Decorative Vector Flower (Topo Direito) com rotação suave no scroll - Oculto no mobile para legibilidade */}
@@ -367,9 +360,6 @@ const Index = () => {
           </div>
         </section>
 
-        <About />
-        <ServiceSteps />
-        <FAQ />
         <Contact />
       </main>
 
