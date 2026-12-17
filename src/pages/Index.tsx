@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useSiteSettings } from "@/hooks/useSiteSettings";
 import Navigation from "@/components/Navigation";
-import logo from "@/assets/logo.png";
+import BehanceIcon from "@/components/icons/BehanceIcon";
 import Hero from "@/components/Hero";
 import ProjectCard from "@/components/ProjectCard";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
@@ -21,6 +20,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 // Vector SVG assets
 import vectorFlower from "@/assets/redesign/Vector.svg";
 import vectorAsterisk from "@/assets/redesign/Vector-1.svg";
+import sketchGridBg from "@/assets/redesign/sketch-grid-bg.svg";
 
 import Contact from "@/components/Contact";
 
@@ -79,11 +79,11 @@ const Index = () => {
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
   const [loadingProjectId, setLoadingProjectId] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string; projectIndex: number; mediaIndex: number } | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>("__all__");
   const flowerRef = useRef<HTMLDivElement>(null);
   const asteriskRef = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const { isAdmin } = useAuth();
+  const { settings } = useSiteSettings();
   const { t } = useLanguage();
 
   useEffect(() => {
@@ -222,20 +222,12 @@ const Index = () => {
   };
 
   const project = selectedProject !== null ? projects[selectedProject] : null;
-  const categories = useMemo(
-    () => ["__all__", ...Array.from(new Set(projects.map((p) => p.category)))],
-    [projects]
-  );
-  const filteredProjects = useMemo(
-    () => (selectedCategory === "__all__" ? projects : projects.filter((p) => p.category === selectedCategory)),
-    [projects, selectedCategory]
-  );
 
   // Limite responsivo: 9 no desktop (3x3), 6 no mobile (2x3)
   const maxProjects = isMobile ? 6 : 9;
   const displayedProjects = useMemo(
-    () => filteredProjects.slice(0, maxProjects),
-    [filteredProjects, maxProjects]
+    () => projects.slice(0, maxProjects),
+    [projects, maxProjects]
   );
 
   const handleLightboxPrevious = () => {
@@ -279,11 +271,21 @@ const Index = () => {
         <Hero />
 
         {/* Portfolio Section */}
-        <section id="projects" className="py-16 sm:py-24 relative overflow-hidden" aria-label={t("nav.projects")}>
+        <section
+          id="projects"
+          className="py-16 sm:py-24 relative overflow-hidden"
+          aria-label={t("nav.projects")}
+          style={{
+            backgroundColor: "#ffffff",
+            backgroundImage: `url("${sketchGridBg}")`,
+            backgroundSize: "160px 160px",
+            backgroundRepeat: "repeat",
+          }}
+        >
           {/* Decorative Vector Flower (Topo Direito) com rotação suave no scroll - Oculto no mobile para legibilidade */}
           <div
             ref={flowerRef}
-            className="hidden sm:block absolute -right-12 sm:-right-16 md:-right-20 top-10 sm:top-20 w-40 sm:w-56 md:w-72 h-auto text-white pointer-events-none z-0 will-change-transform opacity-95 drop-shadow-[0_0_25px_rgba(255,255,255,0.18)]"
+            className="hidden sm:block absolute -right-12 sm:-right-16 md:-right-20 top-10 sm:top-20 w-40 sm:w-56 md:w-72 h-auto pointer-events-none z-0 will-change-transform invert opacity-[0.07]"
           >
             <img src={vectorFlower} alt="" loading="lazy" decoding="async" className="w-full h-auto" />
           </div>
@@ -291,43 +293,27 @@ const Index = () => {
           {/* Decorative Vector Asterisk (Baixo Esquerdo) com rotação suave no scroll - Oculto no mobile para legibilidade */}
           <div
             ref={asteriskRef}
-            className="hidden sm:block absolute -left-12 sm:-left-16 md:-left-20 bottom-24 sm:bottom-36 w-36 sm:w-52 md:w-64 h-auto text-white pointer-events-none z-0 will-change-transform opacity-95 drop-shadow-[0_0_25px_rgba(255,255,255,0.18)]"
+            className="hidden sm:block absolute -left-12 sm:-left-16 md:-left-20 bottom-24 sm:bottom-36 w-36 sm:w-52 md:w-64 h-auto pointer-events-none z-0 will-change-transform invert opacity-[0.07]"
           >
             <img src={vectorAsterisk} alt="" loading="lazy" decoding="async" className="w-full h-auto" />
           </div>
 
           <div className="container mx-auto px-4 sm:px-6 relative z-10">
             <div className="text-center mb-10 sm:mb-14">
-              <h2 className="font-boldonse text-5xl sm:text-7xl md:text-8xl text-[#ccff00] mb-6 tracking-wider">
-                PORTFÓLIO
+              <h2 className="flex flex-col items-center">
+                <span className="text-lg sm:text-2xl md:text-[32px] font-bold tracking-[0.28em] uppercase text-[#0a0c0e]/75 leading-none mb-5 sm:mb-7 md:mb-8">
+                  {t("projects.title_small")}
+                </span>
+                <span className="font-boldonse text-4xl sm:text-6xl md:text-8xl text-[#0a0c0e] tracking-wider leading-[1.15]">
+                  {t("projects.title_large")}
+                </span>
               </h2>
-              
-              {/* White Pill Category Filters */}
-              <div className="inline-flex flex-wrap justify-center items-center bg-white rounded-full p-1.5 shadow-xl max-w-xl mx-auto border border-white/20 mb-8 sm:mb-12">
-                {categories.map((category) => {
-                  const label = category === "__all__" ? t("projects.filter_all") : category;
-                  const isSelected = selectedCategory === category;
-                  return (
-                    <button
-                      key={category}
-                      onClick={() => setSelectedCategory(category)}
-                      className={`px-4 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 ${
-                        isSelected
-                          ? "bg-[#ccff00] text-black shadow-sm"
-                          : "text-neutral-700 hover:text-black"
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
             
             {loading ? (
-              <div className="text-center py-12 text-muted-foreground">{t("projects.loading")}</div>
+              <div className="text-center py-12 text-neutral-600">{t("projects.loading")}</div>
             ) : displayedProjects.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground">{t("projects.empty")}</div>
+              <div className="text-center py-12 text-neutral-600">{t("projects.empty")}</div>
             ) : (
               <>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 max-w-7xl mx-auto px-1 sm:px-4">
@@ -345,15 +331,19 @@ const Index = () => {
                   })}
                 </div>
 
-                {/* Botão Conheça meu portfólio completo */}
+                {/* Botão Portfólio Completo (Behance) */}
                 <div className="text-center mt-12 sm:mt-16">
-                  <Link
-                    to="/portfolio"
-                    className="inline-flex items-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full font-boldonse text-sm sm:text-lg md:text-xl bg-[#ccff00] hover:bg-[#b8e600] text-black shadow-[0_10px_30px_rgba(204,255,0,0.35)] hover:shadow-[0_15px_40px_rgba(204,255,0,0.55)] transition-all duration-300 hover:scale-105 active:scale-95"
+                  <a
+                    href={settings.behance_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3.5 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full font-boldonse text-sm sm:text-lg md:text-xl bg-[#0a0c0e] hover:bg-[#181b1f] text-[#ccff00] shadow-[0_10px_30px_rgba(0,0,0,0.22)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.32)] transition-all duration-300 hover:scale-105 active:scale-95"
                   >
+                    <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-[#ccff00] flex items-center justify-center shrink-0">
+                      <BehanceIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                    </span>
                     <span>{t("projects.view_full")}</span>
-                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
-                  </Link>
+                  </a>
                 </div>
               </>
             )}
@@ -458,15 +448,6 @@ const Index = () => {
       </Dialog>
 
       {lightboxImage && <Lightbox src={lightboxImage.src} alt={lightboxImage.alt} onClose={() => setLightboxImage(null)} onPrevious={handleLightboxPrevious} onNext={handleLightboxNext} hasPrevious={getLightboxNavigationInfo().hasPrevious} hasNext={getLightboxNavigationInfo().hasNext} />}
-      
-      <footer className="py-6 border-t border-border">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col items-center justify-center gap-3 text-center">
-            <img src={logo} alt="Pecin Design - Logo" width={1429} height={657} className="h-8 w-auto hover:scale-110 transition-transform duration-300" loading="lazy" decoding="async" />
-            <p className="text-muted-foreground text-sm">{t("footer.rights")}</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 };

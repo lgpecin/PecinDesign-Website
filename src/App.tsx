@@ -17,7 +17,6 @@ const Admin = lazy(() => import("./pages/Admin"));
 const ServicesCatalog = lazy(() => import("./pages/ServicesCatalog"));
 const PublicBriefing = lazy(() => import("./pages/PublicBriefing"));
 const PublicBoard = lazy(() => import("./pages/PublicBoard"));
-const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Exit = lazy(() => import("./pages/Exit"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -40,7 +39,6 @@ const AppContent = () => {
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/portfolio" element={<Portfolio />} />
             <Route path="/en" element={<IndexEN />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin" element={<Admin />} />

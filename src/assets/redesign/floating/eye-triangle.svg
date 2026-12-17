@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="193" height="170" viewBox="-10 -10 193 170" fill="none">
+  <defs>
+    <clipPath id="eye-almond-clip">
+      <path d="M 38 95 Q 86.5 72 135 95 Q 86.5 142 38 95 Z" />
+    </clipPath>
+  </defs>
+  <g stroke="#00ff88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Outer Triangle -->
+    <polygon points="86.5,2.5 2.5,147.5 170.5,147.5" />
+    <!-- Top & Bottom Corner Rays -->
+    <line x1="86.5" y1="2.5" x2="86.5" y2="67" />
+    <line x1="2.5" y1="147.5" x2="53.5" y2="112" />
+    <line x1="170.5" y1="147.5" x2="119.5" y2="112" />
+    <!-- Upper Crease Arch -->
+    <path d="M 38 95 Q 86.5 46 135 95" />
+    <!-- Upper & Lower Eyelids -->
+    <path d="M 38 95 Q 86.5 72 135 95" />
+    <path d="M 38 95 Q 86.5 142 135 95" />
+    <!-- Iris & Pupil clipped cleanly inside the eye -->
+    <g clip-path="url(#eye-almond-clip)">
+      <circle cx="86.5" cy="100" r="24" />
+      <circle cx="86.5" cy="100" r="10.5" />
+    </g>
+  </g>
+</svg>

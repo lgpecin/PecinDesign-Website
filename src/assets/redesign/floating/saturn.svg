@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="170" viewBox="-10 -10 276 170" fill="none">
+  <defs>
+    <!-- Hide back ring inside the planet disc -->
+    <mask id="saturn-back-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="276" height="170">
+      <rect x="-10" y="-10" width="276" height="170" fill="white" />
+      <circle cx="128" cy="75" r="71.5" fill="black" />
+    </mask>
+    <!-- Hide planet stroke strictly behind the front ring band -->
+    <mask id="saturn-planet-mask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="276" height="170">
+      <rect x="-10" y="-10" width="276" height="170" fill="white" />
+      <g transform="rotate(-6 128 75)">
+        <path
+          d="M 3 75 A 125 30 0 0 0 253 75 L 223 75 A 95 18 0 0 1 33 75 Z"
+          fill="black"
+          stroke="black"
+          stroke-width="2"
+        />
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Planet Circle -->
+  <circle cx="128" cy="75" r="72" stroke="#00ff88" stroke-width="4" mask="url(#saturn-planet-mask)" />
+
+  <!-- Back half of ring (behind planet) -->
+  <g mask="url(#saturn-back-mask)">
+    <g transform="rotate(-6 128 75)" stroke="#00ff88" stroke-width="3.8" fill="none">
+      <ellipse cx="128" cy="75" rx="125" ry="30" />
+      <ellipse cx="128" cy="75" rx="95" ry="18" />
+    </g>
+  </g>
+
+  <!-- Front half of ring (in front of planet) -->
+  <g transform="rotate(-6 128 75)" stroke="#00ff88" stroke-width="3.8" stroke-linecap="round" fill="none">
+    <path d="M 3 75 A 125 30 0 0 0 253 75" />
+    <path d="M 33 75 A 95 18 0 0 0 223 75" />
+  </g>
+</svg>

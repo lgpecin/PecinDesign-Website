@@ -18,7 +18,7 @@ interface CarouselImage {
 
 const FALLBACK_IMAGES = [slide1, slide2, slide3, slide4, slide5, slide6];
 const DEFAULT_SPEED = 5;
-const HERO_ENTRANCE_MS = 1150;
+const HERO_ENTRANCE_MS = 300;
 const FETCH_FALLBACK_TIMEOUT_MS = 1400;
 const SAFETY_REVEAL_TIMEOUT_MS = 1800;
 
@@ -114,7 +114,7 @@ const InfiniteCarousel = () => {
       setImages(imgs);
       setSpeed(spd);
 
-      // Wait for first set preload/decode (capped by overall safety deadline) and Hero entrance (~1150ms)
+      // Wait for first set preload/decode (capped by overall safety deadline) and Hero entrance (~300ms)
       const remainingSafety = Math.max(0, SAFETY_REVEAL_TIMEOUT_MS - (performance.now() - mountTime));
       const decodeGate = Promise.race([
         preloadAndDecode(imgs),
@@ -145,9 +145,7 @@ const InfiniteCarousel = () => {
 
   return (
     <div
-      className={`relative w-screen left-1/2 -translate-x-1/2 overflow-hidden py-3 sm:py-6 my-2 sm:my-4 min-h-[264px] sm:min-h-[368px] md:min-h-[488px] transition-[opacity,transform] duration-700 ease-carousel-reveal ${
-        isReady ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-      }`}
+      className="relative w-full overflow-hidden min-h-[220px] sm:min-h-[300px] md:min-h-[380px]"
     >
       {/* Soft radial glow */}
       <div
@@ -157,22 +155,28 @@ const InfiniteCarousel = () => {
         }}
       />
       <div
-        className={`flex w-max min-h-[240px] sm:min-h-[320px] md:min-h-[440px] ${
-          isReady ? "carousel-track" : ""
+        className={`transition-[opacity,transform] duration-300 ease-carousel-reveal ${
+          isReady ? "opacity-100 translate-x-0" : "opacity-0 translate-x-28 sm:translate-x-44"
         }`}
-        style={isReady ? { animationDuration: `${duration}s` } : undefined}
       >
-        {duplicated.map((src, i) => (
-          <img
-            key={`${src}-${i}`}
-            src={src}
-            alt={`Portfolio ${(i % activeImages.length) + 1}`}
-            className="h-[240px] sm:h-[320px] md:h-[440px] w-auto flex-shrink-0 object-cover select-none pointer-events-none"
-            loading="eager"
-            decoding="async"
-            draggable={false}
-          />
-        ))}
+        <div
+          className={`flex w-max min-h-[220px] sm:min-h-[300px] md:min-h-[380px] ${
+            isReady ? "carousel-track" : ""
+          }`}
+          style={isReady ? { animationDuration: `${duration}s` } : undefined}
+        >
+          {duplicated.map((src, i) => (
+            <img
+              key={`${src}-${i}`}
+              src={src}
+              alt={`Portfolio ${(i % activeImages.length) + 1}`}
+              className="h-[220px] sm:h-[300px] md:h-[380px] w-auto flex-shrink-0 object-cover select-none pointer-events-none block"
+              loading="eager"
+              decoding="async"
+              draggable={false}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

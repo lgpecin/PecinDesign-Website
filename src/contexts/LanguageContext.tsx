@@ -24,75 +24,71 @@ const translations: Record<Language, Record<string, string>> = {
   pt: {
     // Navigation
     "nav.projects": "Portfólio",
-    "nav.back_home": "Voltar ao Início",
 
     // Hero
-    "hero.greeting": "Opa, tudo bom?",
-    "hero.box_line1": "Se você precisa de",
-    "hero.box_line2": "design, autoridade",
-    "hero.box_line3": "e posicionamento...",
+    "hero.box_line1": "brand designer,",
+    "hero.box_line2": "diretor de arte.",
     "hero.cta_whatsapp": "Fale comigo!",
-    "hero.ribbon": "designer & diretor de arte",
-    "hero.intro_p1": "Prazer, eu me chamo Leo!",
-    "hero.intro_p2": "Sou apaixonado por dar vida a projetos através da arte e do design.",
-    "hero.outro_p1": "Graduado em Design e pós graduado em Direção de arte, atuo no visual desde 2019 e ",
-    "hero.outro_p2": "trabalho desenvolvendo projetos de todo tipo que possa imaginar:",
+    "hero.intro_p1": "Opa, tudo bom? ",
+    "hero.intro_highlight1": "Leonardo Pecin",
+    "hero.intro_p2": " aqui, sou apaixonado em dar vida a ",
+    "hero.intro_highlight2": "todo tipo de projeto",
+    "hero.intro_p3": ", dá uma olhada na minha bagagem:",
 
     // Projects / Portfolio
     "projects.title": "Portfólio",
-    "projects.filter_all": "Todos",
-    "projects.view_full": "Conheça meu portfólio completo",
+    "projects.title_small": "MEUS",
+    "projects.title_large": "TRABALHOS",
+    "projects.view_full": "Portfólio Completo",
     "projects.loading": "Carregando projetos...",
-    "projects.empty": "Nenhum projeto disponível nesta categoria.",
+    "projects.empty": "Nenhum projeto disponível.",
     "projects.about_project": "Sobre o Projeto",
     "projects.software_used": "Softwares Utilizados",
     "projects.notes": "Observações e Autoria",
     "projects.detail": "Detalhe",
 
     // Contact
-    "contact.title": "Vamos Conversar?",
+    "contact.title_line1": "Estou disponível",
+    "contact.title_line2": "para trabalhos",
     "contact.subtitle": "Tem um projeto em mente? Fale comigo por WhatsApp.",
     "contact.cta_whatsapp": "Chamar no WhatsApp",
 
-    // Footer & Floating
-    "footer.rights": "© 2025 Pecin Design. Todos os direitos reservados.",
+    // Floating
     "floating.whatsapp": "Fale no WhatsApp",
   },
   en: {
     // Navigation
     "nav.projects": "Portfolio",
-    "nav.back_home": "Back to Home",
 
     // Hero
-    "hero.greeting": "Hey, what's up?",
-    "hero.box_line1": "If you need",
-    "hero.box_line2": "design, authority",
-    "hero.box_line3": "and positioning...",
+    "hero.box_line1": "brand designer,",
+    "hero.box_line2": "art director.",
     "hero.cta_whatsapp": "Let's talk!",
-    "hero.ribbon": "designer & art director",
-    "hero.intro_p1": "Nice to meet you, I'm Leo!",
-    "hero.intro_p2": "I'm passionate about bringing projects to life through art and design.",
-    "hero.outro_p1": "Graduated in Design with a post-grad in Art Direction, I've been in the visual arts since 2019 and ",
-    "hero.outro_p2": "develop all kinds of creative projects you can imagine:",
+    "hero.intro_p1": "Hey, what's up? ",
+    "hero.intro_highlight1": "Leonardo Pecin",
+    "hero.intro_p2": " here, I'm passionate about bringing ",
+    "hero.intro_highlight2": "all kinds of projects",
+    "hero.intro_p3": " to life — take a look at my work:",
 
     // Projects / Portfolio
     "projects.title": "Portfolio",
-    "projects.filter_all": "All",
-    "projects.view_full": "Explore full portfolio",
+    "projects.title_small": "MY",
+    "projects.title_large": "WORKS",
+    "projects.view_full": "Full Portfolio",
     "projects.loading": "Loading projects...",
-    "projects.empty": "No projects available in this category.",
+    "projects.empty": "No projects available.",
     "projects.about_project": "About the Project",
     "projects.software_used": "Software Used",
     "projects.notes": "Notes & Credits",
     "projects.detail": "Detail",
 
     // Contact
-    "contact.title": "Let's Talk?",
+    "contact.title_line1": "I'm available",
+    "contact.title_line2": "for work",
     "contact.subtitle": "Have a project in mind? Reach me on WhatsApp.",
     "contact.cta_whatsapp": "Chat on WhatsApp",
 
-    // Footer & Floating
-    "footer.rights": "© 2025 Pecin Design. All rights reserved.",
+    // Floating
     "floating.whatsapp": "Chat on WhatsApp",
   },
 };

@@ -1,5 +1,5 @@
-import { MessageSquare, Instagram, Linkedin } from "lucide-react";
-import stripesDecoration from "@/assets/redesign/stripes-decoration.png";
+import { Instagram, Linkedin } from "lucide-react";
+import contactStripes from "@/assets/redesign/contact-stripes.svg";
 import BehanceIcon from "@/components/icons/BehanceIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useSiteSettings } from "@/hooks/useSiteSettings";
@@ -12,16 +12,24 @@ const Contact = () => {
   const whatsappLink = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(settings.whatsapp_message)}`;
 
   return (
-    <section id="contact" className="relative pt-10 sm:pt-14 pb-16 sm:pb-20 overflow-hidden bg-[#0d0f11]">
-      {/* Full-width Green Stripes Illustration */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-between">
+    <section id="contact" className="relative py-16 sm:py-24 overflow-hidden bg-[#0d0f11]">
+      {/* Green Stripes SVG Decoration on both edges */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <img
-          src={stripesDecoration}
+          src={contactStripes}
           alt=""
-          width={1440}
-          height={419}
-          className="w-full h-full object-cover sm:object-fill opacity-90 select-none"
-          aria-hidden="true"
+          width={112}
+          height={150}
+          className="absolute left-0 top-0 h-full w-auto -translate-x-[35%] sm:translate-x-0 opacity-90 select-none"
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={contactStripes}
+          alt=""
+          width={112}
+          height={150}
+          className="absolute right-0 top-0 h-full w-auto translate-x-[35%] sm:translate-x-0 opacity-90 select-none"
           loading="lazy"
           decoding="async"
         />
@@ -30,18 +38,14 @@ const Contact = () => {
       <div className="container mx-auto px-6 relative z-10">
         <AnimatedSection>
           <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
-            {/* Speech bubble icon */}
-            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-[#141517] border border-white/15 rounded-2xl flex items-center justify-center mb-5 shadow-md">
-              <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 text-[#00ff88]" />
-            </div>
-
             {/* Title */}
-            <h2 className="font-boldonse text-3xl sm:text-4xl md:text-5xl text-white mb-3 tracking-wide">
-              {t("contact.title")}
+            <h2 className="font-boldonse text-2xl sm:text-4xl md:text-5xl text-white mb-5 sm:mb-6 tracking-wide leading-[1.4] sm:leading-[1.45]">
+              <span className="block">{t("contact.title_line1")}</span>
+              <span className="block">{t("contact.title_line2")}</span>
             </h2>
 
             {/* Subtitle */}
-            <p className="text-neutral-400 text-sm sm:text-base md:text-lg mb-7 font-normal">
+            <p className="text-neutral-400 text-sm sm:text-base md:text-lg mb-8 sm:mb-9 font-normal">
               {t("contact.subtitle")}
             </p>
 
