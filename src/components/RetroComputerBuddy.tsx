@@ -1,4 +1,5 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import retroPcImg from "@/assets/redesign/retro-pc-realistic.webp";
 import retroSideMonitorImg from "@/assets/redesign/retro-side-monitor.webp";
@@ -606,60 +607,75 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
         />
       </div>
 
-      {/* Zoomed Post-it Modal */}
-      {activeNote && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeNote.title}
-          onClick={() => setActiveNoteId(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
-        >
+      {/* Zoomed Post-it Modal (portaled to body so transforms never clip it) */}
+      {activeNote &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            style={{ backgroundColor: activeNote.color }}
-            className="relative w-full max-w-[320px] min-h-[260px] px-7 pt-10 pb-8 -rotate-[1.5deg] text-[#141913] shadow-[0_24px_60px_rgba(0,0,0,0.75)] flex flex-col justify-between"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeNote.title}
+            onClick={() => setActiveNoteId(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-transparent"
           >
-            {/* Top Adhesive Strip */}
-            <div
-              aria-hidden="true"
-              className="absolute top-0 left-0 right-0 h-7"
-              style={{ backgroundColor: activeNote.tapeColor }}
-            />
+            <div className="relative flex items-center justify-center">
+              {/* Soft layered Gaussian-blurred radial shadows behind the post-it */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-24 rounded-full bg-black/80 blur-[72px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-8 rounded-full bg-black/70 blur-[32px]"
+              />
 
-            {/* Close button */}
-            <button
-              type="button"
-              onClick={() => setActiveNoteId(null)}
-              aria-label={copy.closeNote}
-              className="absolute top-1.5 right-1.5 z-10 w-7 h-7 flex items-center justify-center text-[#141913]/80 hover:text-black hover:bg-black/10 transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+              <div
+                onClick={(e) => e.stopPropagation()}
+                style={{ backgroundColor: activeNote.color }}
+                className="relative z-10 w-full max-w-[320px] min-h-[260px] px-7 pt-10 pb-8 -rotate-[1.5deg] text-[#141913] shadow-[0_28px_80px_rgba(0,0,0,0.85),0_10px_28px_rgba(0,0,0,0.6)] flex flex-col justify-between"
+              >
+                {/* Top Adhesive Strip */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 right-0 h-7"
+                  style={{ backgroundColor: activeNote.tapeColor }}
+                />
 
-            <div>
-              <h3 className="font-boldonse text-lg tracking-wide text-[#10150f] mb-4 leading-snug">
-                {activeNote.title}
-              </h3>
-              <p className="font-mono text-sm sm:text-[15px] leading-relaxed whitespace-pre-line font-semibold text-[#181f17]">
-                {activeNote.body}
-              </p>
+                {/* Close button */}
+                <button
+                  type="button"
+                  onClick={() => setActiveNoteId(null)}
+                  aria-label={copy.closeNote}
+                  className="absolute top-1.5 right-1.5 z-10 w-7 h-7 flex items-center justify-center text-[#141913]/80 hover:text-black hover:bg-black/10 transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+
+                <div>
+                  <h3 className="font-boldonse text-lg tracking-wide text-[#10150f] mb-4 leading-snug">
+                    {activeNote.title}
+                  </h3>
+                  <p className="font-mono text-sm sm:text-[15px] leading-relaxed whitespace-pre-line font-semibold text-[#181f17]">
+                    {activeNote.body}
+                  </p>
+                </div>
+
+                <div className="pt-5 flex items-center justify-between">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#141913]/55">
+                    {activeNote.shortLabel}
+                  </span>
+                </div>
+
+                {/* Bottom-right realistic dog-ear corner fold */}
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 right-0 w-0 h-0 border-l-[24px] border-l-transparent border-b-[24px] border-b-black/20"
+                />
+              </div>
             </div>
-
-            <div className="pt-5 flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#141913]/55">
-                {activeNote.shortLabel}
-              </span>
-            </div>
-
-            {/* Bottom-right realistic dog-ear corner fold */}
-            <span
-              aria-hidden="true"
-              className="absolute bottom-0 right-0 w-0 h-0 border-l-[24px] border-l-transparent border-b-[24px] border-b-black/20"
-            />
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 };
