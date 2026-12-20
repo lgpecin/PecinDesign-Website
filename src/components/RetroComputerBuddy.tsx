@@ -2,6 +2,7 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import retroPcImg from "@/assets/redesign/retro-pc-realistic.webp";
 import retroSideMonitorImg from "@/assets/redesign/retro-side-monitor.webp";
+import retroWoodenDeskImg from "@/assets/redesign/retro-wooden-desk.webp";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type Expression = "idle" | "happy" | "curious" | "excited";
@@ -343,62 +344,21 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   return (
     <div
       ref={rootRef}
-      className="relative w-full max-w-[440px] sm:max-w-[500px] pt-[122px] sm:pt-[128px] flex flex-col items-center"
+      className="relative w-full max-w-[450px] sm:max-w-[530px] pt-[122px] sm:pt-[128px] flex flex-col items-center"
     >
-      {/* Dual-Monitor Desk Setup */}
-      <div className="relative z-10 w-full px-[3%] flex items-end justify-center gap-2 sm:gap-2.5 -mb-[2px]">
-        {/* Left: Compact Secondary CRT Monitor holding terminal buttons */}
-        <div className="relative w-[34%] shrink-0 mb-[1px] select-none">
-          <img
-            src={retroSideMonitorImg}
-            alt={language === "en" ? "Secondary CRT control monitor" : "Monitor CRT secundário de controle"}
-            width={520}
-            height={495}
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            className="w-full h-auto block drop-shadow-[0_14px_24px_rgba(0,0,0,0.85)]"
+      {/* Dual-Monitor Desk Setup (Main PC on LEFT, Secondary Monitor on RIGHT) */}
+      <div className="relative z-10 w-full px-[6%] flex items-end justify-center gap-2 sm:gap-3 -mb-[8.8%]">
+        {/* Left: Main Photorealistic Retro CRT Computer */}
+        <div className="relative w-[62%] shrink-0 select-none">
+          {/* Contact shadow beneath main PC & keyboard */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-[1.5%] left-[1%] right-[1%] h-[8%] rounded-full blur-md opacity-80"
+            style={{
+              background: "radial-gradient(ellipse at center, rgba(0,0,0,0.92) 0%, transparent 74%)",
+            }}
           />
 
-          {/* Secondary CRT Glass Screen Overlay */}
-          <div
-            className="absolute overflow-hidden rounded-[5px] flex flex-col items-stretch justify-center px-1.5 py-1.5 sm:px-2 sm:py-2 gap-1 sm:gap-1.5"
-            style={{
-              left: "14.5%",
-              top: "17.5%",
-              width: "71.0%",
-              height: "57.0%",
-              background:
-                "radial-gradient(ellipse at center, rgba(0, 255, 136, 0.14) 0%, rgba(2, 10, 6, 0.68) 78%, rgba(1, 5, 3, 0.94) 100%)",
-              boxShadow: "inset 0 0 14px rgba(0, 255, 136, 0.24)",
-            }}
-          >
-            {/* Scanlines */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-30"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(to bottom, rgba(0,255,136,0.14) 0px, rgba(0,255,136,0.14) 1px, transparent 1px, transparent 3px)",
-              }}
-            />
-
-            {copy.options.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleOptionClick(opt.id)}
-                className="group relative z-10 w-full text-left font-mono text-[8px] sm:text-[9.5px] font-bold tracking-wider px-1.5 sm:px-2 py-[3px] sm:py-[4px] bg-[#00ff88]/10 border border-[#00ff88]/55 text-[#b8ff8a] hover:bg-[#00ff88] hover:text-black transition-colors cursor-pointer whitespace-nowrap leading-tight"
-              >
-                <span className="text-[#ccff00] mr-1 group-hover:text-black">▸</span>
-                {opt.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Right: Main Photorealistic Retro CRT Computer */}
-        <div className="relative w-[64%] shrink-0 select-none">
           {/* Undertale-style Speech Bubble (absolutely positioned so wrapping NEVER shifts layout) */}
           <div className="absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 w-[250px] sm:w-[290px] z-30 pointer-events-none">
             <div
@@ -431,12 +391,12 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
             loading="lazy"
             decoding="async"
             draggable={false}
-            className="w-full h-auto block drop-shadow-[0_18px_32px_rgba(0,0,0,0.88)]"
+            className="relative z-10 w-full h-auto block drop-shadow-[0_14px_24px_rgba(0,0,0,0.82)]"
           />
 
           {/* Exact Main CRT Glass Screen Overlay (Face only) */}
           <div
-            className="absolute overflow-hidden rounded-[8px] flex items-center justify-center p-1.5"
+            className="absolute z-10 overflow-hidden rounded-[8px] flex items-center justify-center p-1.5"
             style={{
               left: "26.25%",
               top: "10.62%",
@@ -560,64 +520,90 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
             </button>
           ))}
         </div>
+
+        {/* Right: Compact Secondary CRT Monitor holding terminal buttons */}
+        <div className="relative w-[33%] shrink-0 mb-[5%] sm:mb-[6%] select-none">
+          {/* Contact shadow beneath secondary monitor */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-[4%] left-[2%] right-[2%] h-[14%] rounded-full blur-md opacity-85"
+            style={{
+              background: "radial-gradient(ellipse at center, rgba(0,0,0,0.94) 0%, transparent 72%)",
+            }}
+          />
+
+          <img
+            src={retroSideMonitorImg}
+            alt={language === "en" ? "Secondary CRT control monitor" : "Monitor CRT secundário de controle"}
+            width={520}
+            height={495}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            className="relative z-10 w-full h-auto block drop-shadow-[0_12px_20px_rgba(0,0,0,0.85)]"
+          />
+
+          {/* Secondary CRT Glass Screen Overlay */}
+          <div
+            className="absolute z-10 overflow-hidden rounded-[5px] flex flex-col items-stretch justify-center px-1.5 py-1.5 sm:px-2 sm:py-2 gap-1 sm:gap-1.5"
+            style={{
+              left: "14.5%",
+              top: "17.5%",
+              width: "71.0%",
+              height: "57.0%",
+              background:
+                "radial-gradient(ellipse at center, rgba(0, 255, 136, 0.14) 0%, rgba(2, 10, 6, 0.68) 78%, rgba(1, 5, 3, 0.94) 100%)",
+              boxShadow: "inset 0 0 14px rgba(0, 255, 136, 0.24)",
+            }}
+          >
+            {/* Scanlines */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-30"
+              style={{
+                backgroundImage:
+                  "repeating-linear-gradient(to bottom, rgba(0,255,136,0.14) 0px, rgba(0,255,136,0.14) 1px, transparent 1px, transparent 3px)",
+              }}
+            />
+
+            {copy.options.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => handleOptionClick(opt.id)}
+                className="group relative z-10 w-full text-left font-mono text-[8px] sm:text-[9.5px] font-bold tracking-wider px-1.5 sm:px-2 py-[3px] sm:py-[4px] bg-[#00ff88]/10 border border-[#00ff88]/55 text-[#b8ff8a] hover:bg-[#00ff88] hover:text-black transition-colors cursor-pointer whitespace-nowrap leading-tight"
+              >
+                <span className="text-[#ccff00] mr-1 group-hover:text-black">▸</span>
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Small Realistic Dark Wooden Desk beneath both monitors */}
-      <div className="relative w-full z-0 pointer-events-none select-none" aria-hidden="true">
-        {/* Contact shadow where hardware meets wood */}
-        <div
-          className="absolute -top-2 left-[4%] right-[4%] h-4 rounded-full blur-md opacity-85"
-          style={{
-            background: "radial-gradient(ellipse at center, rgba(0,0,0,0.92) 0%, transparent 72%)",
-          }}
+      {/* Realistic Two-Drawer Dark Walnut Wooden Desk */}
+      <div
+        className="relative w-full z-0 pointer-events-none select-none max-md:[mask-image:linear-gradient(to_bottom,black_36%,transparent_98%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,black_36%,transparent_98%)]"
+        aria-hidden="true"
+      >
+        <img
+          src={retroWoodenDeskImg}
+          alt=""
+          width={960}
+          height={464}
+          loading="lazy"
+          decoding="async"
+          draggable={false}
+          className="w-full h-auto block brightness-[0.84] contrast-[1.06] drop-shadow-[0_20px_38px_rgba(0,0,0,0.92)]"
         />
-        {/* Desk Tabletop Surface */}
+        {/* Subtle emerald monitor bounce across the top wooden plane */}
         <div
-          className="relative w-full h-3.5 sm:h-4 border-t border-[#4b382a]/65 shadow-[0_6px_16px_rgba(0,0,0,0.85)]"
+          className="absolute inset-x-[6%] top-[1%] h-[20%] opacity-35 mix-blend-screen"
           style={{
             background:
-              "linear-gradient(180deg, #33261d 0%, #241a13 55%, #17110d 100%)",
-          }}
-        >
-          {/* Subtle wood grain lines */}
-          <div
-            className="absolute inset-0 opacity-25"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(90deg, rgba(255,215,175,0.08) 0px, transparent 14px, rgba(0,0,0,0.22) 32px, transparent 48px)",
-            }}
-          />
-          {/* Subtle emerald monitor bounce on wood top */}
-          <div
-            className="absolute inset-0 opacity-35"
-            style={{
-              background:
-                "radial-gradient(ellipse 65% 90% at 52% 0%, rgba(0,255,136,0.22) 0%, transparent 70%)",
-            }}
-          />
-        </div>
-        {/* Desk Front Edge / Apron */}
-        <div
-          className="relative mx-[1.5%] h-3 sm:h-3.5 border-t border-[#0f0b08] shadow-[0_12px_22px_rgba(0,0,0,0.9)]"
-          style={{
-            background: "linear-gradient(180deg, #1b130e 0%, #0e0a07 100%)",
+              "radial-gradient(ellipse 65% 85% at 48% 20%, rgba(0,255,136,0.22) 0%, transparent 72%)",
           }}
         />
-        {/* Desk Legs fading cleanly into dark studio floor */}
-        <div className="relative flex justify-between px-[6.5%]">
-          <div
-            className="w-3 sm:w-3.5 h-9 sm:h-11"
-            style={{
-              background: "linear-gradient(180deg, #18110c 0%, rgba(12,9,6,0.55) 60%, transparent 100%)",
-            }}
-          />
-          <div
-            className="w-3 sm:w-3.5 h-9 sm:h-11"
-            style={{
-              background: "linear-gradient(180deg, #18110c 0%, rgba(12,9,6,0.55) 60%, transparent 100%)",
-            }}
-          />
-        </div>
       </div>
 
       {/* Zoomed Post-it Modal */}

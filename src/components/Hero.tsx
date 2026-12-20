@@ -144,7 +144,7 @@ const Hero = () => {
     <section
       ref={heroRef}
       id="hero"
-      className="relative overflow-hidden pt-20 sm:pt-24 md:pt-28 pb-0 bg-[#0a0c0e]"
+      className="relative overflow-hidden min-h-[100svh] sm:min-h-0 flex flex-col justify-between pt-20 sm:pt-24 md:pt-28 pb-0 bg-[#0a0c0e]"
     >
       {/* Infinite-resolution dark emerald vignette background + subtle grain */}
       <div
@@ -176,9 +176,9 @@ const Hero = () => {
       <FloatingHeroIcons containerRef={heroRef} />
 
       {/* Centered Hero Identity & CTA Block */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-20 flex flex-col items-center text-center pointer-events-none">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-20 flex-1 sm:flex-none flex flex-col items-center justify-center text-center pointer-events-none">
         {/* Pecin Design Logo */}
-        <div className="animate-hero-title mb-5 sm:mb-7">
+        <div className="animate-hero-title mb-6 sm:mb-7">
           <img
             src={logo}
             alt="Pecin Design"
@@ -186,15 +186,15 @@ const Hero = () => {
             height={657}
             loading="eager"
             decoding="async"
-            className="h-14 sm:h-20 md:h-24 w-auto animate-logo-pulse"
+            className="h-[76px] sm:h-20 md:h-24 w-auto animate-logo-pulse"
           />
         </div>
 
         {/* Dashed Selection Box: 2 lines */}
-        <div className="animate-hero-box mb-6 sm:mb-7 pointer-events-auto">
+        <div className="animate-hero-box mb-7 sm:mb-7 pointer-events-auto">
           <div
             ref={boxRef}
-            className="relative bg-black/60 border-[1.5px] sm:border-2 border-dashed border-white/80 px-6 sm:px-10 py-3.5 sm:py-5 will-change-transform"
+            className="relative bg-black/60 border-[1.5px] sm:border-2 border-dashed border-white/80 px-7 sm:px-10 py-4 sm:py-5 will-change-transform"
             style={{ transform: "rotate(-0.5deg)" }}
           >
             {SELECTION_HANDLES.map((pos, i) => (
@@ -210,10 +210,10 @@ const Hero = () => {
               />
             ))}
             <h1 className="text-center">
-              <span className="block font-bold text-white text-xl sm:text-3xl md:text-4xl leading-[1.2] tracking-tight whitespace-nowrap">
+              <span className="block font-bold text-white text-[26px] sm:text-3xl md:text-4xl leading-[1.2] tracking-tight whitespace-nowrap">
                 {t("hero.box_line1")}
               </span>
-              <span className="block font-bold text-[#00ff88] text-xl sm:text-3xl md:text-4xl leading-[1.2] tracking-tight whitespace-nowrap">
+              <span className="block font-bold text-[#00ff88] text-[26px] sm:text-3xl md:text-4xl leading-[1.2] tracking-tight whitespace-nowrap">
                 {t("hero.box_line2")}
               </span>
             </h1>
@@ -221,12 +221,12 @@ const Hero = () => {
         </div>
 
         {/* Centered WhatsApp CTA */}
-        <div className="animate-hero-btn mb-4 sm:mb-5 pointer-events-auto">
+        <div className="animate-hero-btn mb-5 sm:mb-5 pointer-events-auto">
           <a
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-boldonse whitespace-nowrap relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-10 py-3 sm:py-4 bg-[#00a166] hover:bg-[#00c17a] text-white rounded-none text-base sm:text-xl md:text-2xl shadow-[0_8px_25px_rgba(0,161,102,0.45)] hover:shadow-[0_12px_35px_rgba(0,161,102,0.65)] transition-all duration-300 hover:scale-[1.03] active:scale-95"
+            className="font-boldonse whitespace-nowrap relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 px-8 sm:px-10 py-4 sm:py-4 bg-[#00a166] hover:bg-[#00c17a] text-white rounded-none text-lg sm:text-xl md:text-2xl shadow-[0_8px_25px_rgba(0,161,102,0.45)] hover:shadow-[0_12px_35px_rgba(0,161,102,0.65)] transition-all duration-300 hover:scale-[1.03] active:scale-95"
           >
             <span
               aria-hidden="true"
@@ -236,7 +236,7 @@ const Hero = () => {
                   "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%)",
               }}
             />
-            <WhatsAppIcon className="relative z-10 w-5 h-5 sm:w-7 sm:h-7 text-white shrink-0" />
+            <WhatsAppIcon className="relative z-10 w-6 h-6 sm:w-7 sm:h-7 text-white shrink-0" />
             <span className="relative z-10">{t("hero.cta_whatsapp")}</span>
           </a>
         </div>
@@ -250,16 +250,16 @@ const Hero = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="animate-hero-social-item w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#141517]/85 border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-[#00ff88] transition-all hover:scale-110 shadow-sm"
+              className="animate-hero-social-item w-11 h-11 rounded-full bg-[#141517]/85 border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-[#00ff88] transition-all hover:scale-110 shadow-sm"
               style={{ animationDelay: `${260 + idx * 45}ms` }}
             >
-              <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Icon className="w-5 h-5" />
             </a>
           ))}
         </div>
 
         {/* Short Intro Text */}
-        <p className="mt-6 sm:mt-8 max-w-md sm:max-w-2xl mx-auto text-xs sm:text-sm md:text-[15px] text-white/85 leading-relaxed animate-hero-socials">
+        <p className="mt-6 sm:mt-8 max-w-[340px] sm:max-w-2xl mx-auto text-[13px] sm:text-sm md:text-[15px] text-white/85 leading-relaxed animate-hero-socials">
           {t("hero.intro_p1")}
           <span className="text-[#00ff88] font-bold">{t("hero.intro_highlight1")}</span>
           {t("hero.intro_p2")}
@@ -271,7 +271,7 @@ const Hero = () => {
       </div>
 
       {/* Bottom Carousel + Right-Anchored Cutout Photo (flush at bottom edge) */}
-      <div className="relative w-full mt-7 sm:mt-9 md:mt-12">
+      <div className="relative w-full mt-8 sm:mt-9 md:mt-12">
         <div className="relative z-10 w-full">
           <InfiniteCarousel />
         </div>
@@ -284,7 +284,7 @@ const Hero = () => {
             height={1024}
             loading="eager"
             decoding="async"
-            className="h-[235px] sm:h-[325px] md:h-[415px] lg:h-[445px] w-auto max-w-[65vw] sm:max-w-none block drop-shadow-[-12px_0_28px_rgba(0,0,0,0.65)] select-none"
+            className="h-[275px] sm:h-[325px] md:h-[415px] lg:h-[445px] w-auto max-w-[68vw] sm:max-w-none block drop-shadow-[-12px_0_28px_rgba(0,0,0,0.65)] select-none"
             draggable={false}
           />
         </div>

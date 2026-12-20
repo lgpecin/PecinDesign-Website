@@ -29,7 +29,7 @@ const Contact = () => {
   }, []);
 
   return (
-    <section id="contact" className="relative py-16 sm:py-24 overflow-hidden bg-[#060908]">
+    <section id="contact" className="relative pt-14 sm:pt-20 md:pt-24 pb-16 sm:pb-20 md:pb-0 overflow-hidden bg-[#060908]">
       {/* Dark cluttered analog room background */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <img
@@ -136,14 +136,14 @@ const Contact = () => {
 
       <div className="max-w-[1020px] mx-auto px-6 relative z-10">
         <AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-6 items-center md:items-end">
             {/* Left Column: Dual-Monitor Retro PC Desk Setup */}
             <div className="md:col-span-6 lg:col-span-7 flex justify-center md:justify-start">
               <RetroComputerBuddy onHighlightCTA={triggerCtaPulse} />
             </div>
 
             {/* Right Column: Right-aligned Title, Subtitle, CTA & Socials */}
-            <div className="md:col-span-6 lg:col-span-5 flex flex-col items-center md:items-end text-center md:text-right">
+            <div className="md:col-span-6 lg:col-span-5 md:self-center md:pb-20 lg:pb-24 flex flex-col items-center md:items-end text-center md:text-right">
               {/* Title */}
               <h2 className="font-boldonse text-2xl sm:text-3xl lg:text-[36px] text-white mb-6 sm:mb-7 tracking-wide flex flex-col items-center md:items-end gap-3 sm:gap-4 leading-[1.35] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
                 <span className="block md:whitespace-nowrap">{t("contact.title_line1")}</span>
@@ -192,6 +192,11 @@ const Contact = () => {
           </div>
         </AnimatedSection>
       </div>
+      {/* Mobile-only bottom fade gradient */}
+      <div
+        aria-hidden="true"
+        className="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black via-black/60 to-transparent z-[4]"
+      />
     </section>
   );
 };

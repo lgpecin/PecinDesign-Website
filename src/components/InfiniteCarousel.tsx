@@ -145,7 +145,7 @@ const InfiniteCarousel = () => {
 
   return (
     <div
-      className="relative w-full overflow-hidden min-h-[220px] sm:min-h-[300px] md:min-h-[380px]"
+      className="relative w-full overflow-hidden min-h-[260px] sm:min-h-[300px] md:min-h-[380px]"
     >
       {/* Soft radial glow */}
       <div
@@ -160,7 +160,7 @@ const InfiniteCarousel = () => {
         }`}
       >
         <div
-          className={`flex w-max min-h-[220px] sm:min-h-[300px] md:min-h-[380px] ${
+          className={`flex w-max min-h-[260px] sm:min-h-[300px] md:min-h-[380px] ${
             isReady ? "carousel-track" : ""
           }`}
           style={isReady ? { animationDuration: `${duration}s` } : undefined}
@@ -170,7 +170,7 @@ const InfiniteCarousel = () => {
               key={`${src}-${i}`}
               src={src}
               alt={`Portfolio ${(i % activeImages.length) + 1}`}
-              className="h-[220px] sm:h-[300px] md:h-[380px] w-auto flex-shrink-0 object-cover select-none pointer-events-none block"
+              className="h-[260px] sm:h-[300px] md:h-[380px] w-auto flex-shrink-0 object-cover select-none pointer-events-none block"
               loading="eager"
               decoding="async"
               draggable={false}
