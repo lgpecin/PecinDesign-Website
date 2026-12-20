@@ -227,36 +227,36 @@ const DIALOGUE = {
     },
     postIts: [
       {
-        id: "coffee",
+        id: "leo",
         color: "#ccff00",
         tapeColor: "#b5e000",
-        shortLabel: "CAFÉ",
-        title: "Checklist do Estúdio",
-        body: "1. Café passado forte\n2. Photoshop & Figma abertos\n3. Dar vida a boas ideias\n4. Responder rápido no Zap!",
-        left: "13%",
-        top: "5%",
+        shortLabel: "LEO",
+        title: "LEO",
+        body: "Leonardo Pecin, também conhecido como Yuro ou só como Leo, é um ser de muitas ideias e tremenda energia. Adora criar histórias e dar uma carinha a elas através do design.",
+        left: "4%",
+        top: "6%",
         rotateClass: "-rotate-12",
       },
       {
-        id: "since",
-        color: "#00ff88",
-        tapeColor: "#00df77",
-        shortLabel: "2019+",
-        title: "Desde 2019",
-        body: "Mais de 6 anos criando identidades visuais, direção de arte e projetos digitais com personalidade.\n\n— Leonardo Pecin",
-        left: "72%",
-        top: "7%",
+        id: "skills",
+        color: "#2dd4bf",
+        tapeColor: "#14b8a6",
+        shortLabel: "Skills",
+        title: "Skills",
+        body: "Com mais de 6 anos trabalhando com design, Leo se aventura por diversas áreas: direção de arte, branding, marketing, escrita de narrativas... entre muitos outros.",
+        left: "79%",
+        top: "8%",
         rotateClass: "rotate-[10deg]",
       },
       {
-        id: "tools",
+        id: "plans",
         color: "#ffe866",
         tapeColor: "#e6cf4f",
-        shortLabel: "TOOLS",
-        title: "Arsenal Favorito",
-        body: "• Photoshop & Illustrator\n• Figma\n• After Effects\n• Café + Lo-fi no fone",
-        left: "12%",
-        top: "38%",
+        shortLabel: "PLANOS",
+        title: "Planos para conquistar o mundo:",
+        body: "- beber muita água\n- salvar o arquivo várias vezes por minuto\n- revisar espaços duplos nas artes",
+        left: "3%",
+        top: "45%",
         rotateClass: "rotate-[7deg]",
       },
     ] as readonly PostItNote[],
@@ -281,36 +281,36 @@ const DIALOGUE = {
     },
     postIts: [
       {
-        id: "coffee",
+        id: "leo",
         color: "#ccff00",
         tapeColor: "#b5e000",
-        shortLabel: "COFFEE",
-        title: "Studio Checklist",
-        body: "1. Strong brewed coffee\n2. Photoshop & Figma open\n3. Bring good ideas to life\n4. Fast replies on WhatsApp!",
-        left: "13%",
-        top: "5%",
+        shortLabel: "LEO",
+        title: "LEO",
+        body: "Leonardo Pecin, also known as Yuro or just Leo, is a person full of ideas and tremendous energy. He loves creating stories and giving them a visual identity through design.",
+        left: "4%",
+        top: "6%",
         rotateClass: "-rotate-12",
       },
       {
-        id: "since",
-        color: "#00ff88",
-        tapeColor: "#00df77",
-        shortLabel: "2019+",
-        title: "Since 2019",
-        body: "Over 6 years crafting brand identities, art direction, and digital projects with personality.\n\n— Leonardo Pecin",
-        left: "72%",
-        top: "7%",
+        id: "skills",
+        color: "#2dd4bf",
+        tapeColor: "#14b8a6",
+        shortLabel: "Skills",
+        title: "Skills",
+        body: "With over 6 years working in design, Leo explores a wide range of areas: art direction, branding, marketing, narrative writing... and much more.",
+        left: "79%",
+        top: "8%",
         rotateClass: "rotate-[10deg]",
       },
       {
-        id: "tools",
+        id: "plans",
         color: "#ffe866",
         tapeColor: "#e6cf4f",
-        shortLabel: "TOOLS",
-        title: "Favorite Tools",
-        body: "• Photoshop & Illustrator\n• Figma\n• After Effects\n• Coffee + Lo-fi beats",
-        left: "12%",
-        top: "38%",
+        shortLabel: "PLANS",
+        title: "Plans to take over the world:",
+        body: "- drink plenty of water\n- save the file several times per minute\n- double-check for double spaces in artwork",
+        left: "3%",
+        top: "45%",
         rotateClass: "rotate-[7deg]",
       },
     ] as readonly PostItNote[],
@@ -445,9 +445,9 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
       className="relative w-full max-w-[450px] sm:max-w-[530px] pt-[122px] sm:pt-[128px] flex flex-col items-center"
     >
       {/* Dual-Monitor Desk Setup (Main PC on LEFT, Secondary Monitor on RIGHT) */}
-      <div className="relative z-10 w-full px-[6%] flex items-end justify-center gap-2 sm:gap-3 -mb-[8.8%]">
+      <div className="relative z-10 w-full px-[6%] flex items-end justify-center gap-1 sm:gap-1.5 -mb-[9.2%]">
         {/* Left: Main Photorealistic Retro CRT Computer */}
-        <div className="relative w-[62%] shrink-0 select-none">
+        <div className="relative w-[53%] shrink-0 select-none">
           {/* Contact shadow beneath main PC & keyboard */}
           <div
             aria-hidden="true"
@@ -484,8 +484,8 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
           <img
             src={retroPcImg}
             alt={language === "en" ? "Vintage CRT desktop computer" : "Computador CRT retrô"}
-            width={758}
-            height={744}
+            width={577}
+            height={613}
             loading="lazy"
             decoding="async"
             draggable={false}
@@ -496,10 +496,10 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
           <div
             className="absolute z-10 overflow-hidden rounded-[8px] flex items-center justify-center p-1.5"
             style={{
-              left: "26.25%",
-              top: "10.62%",
-              width: "47.10%",
-              height: "37.37%",
+              left: "18.89%",
+              top: "12.56%",
+              width: "61.87%",
+              height: "45.36%",
               background:
                 "radial-gradient(ellipse at center, rgba(0, 255, 136, 0.14) 0%, rgba(2, 10, 6, 0.65) 78%, rgba(1, 5, 3, 0.92) 100%)",
               boxShadow: "inset 0 0 18px rgba(0, 255, 136, 0.22)",
@@ -620,7 +620,7 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
         </div>
 
         {/* Right: Compact Secondary CRT Monitor holding terminal buttons */}
-        <div className="relative w-[33%] shrink-0 mb-[5%] sm:mb-[6%] select-none">
+        <div className="relative w-[33%] shrink-0 mb-[0.5%] sm:mb-[1%] select-none">
           {/* Contact shadow beneath secondary monitor */}
           <div
             aria-hidden="true"
@@ -729,7 +729,7 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
               <div
                 onClick={(e) => e.stopPropagation()}
                 style={{ backgroundColor: activeNote.color }}
-                className="relative z-10 w-full max-w-[320px] min-h-[260px] px-7 pt-10 pb-8 -rotate-[1.5deg] text-[#141913] shadow-[0_28px_80px_rgba(0,0,0,0.85),0_10px_28px_rgba(0,0,0,0.6)] flex flex-col justify-between"
+                className="relative z-10 w-full max-w-[340px] min-h-[260px] px-7 pt-10 pb-8 -rotate-[1.5deg] text-[#141913] shadow-[0_28px_80px_rgba(0,0,0,0.85),0_10px_28px_rgba(0,0,0,0.6)] flex flex-col justify-between"
               >
                 {/* Top Adhesive Strip */}
                 <div
