@@ -50,7 +50,8 @@ const translations: Record<Language, Record<string, string>> = {
     // Contact
     "contact.title_line1": "Estou disponível",
     "contact.title_line2": "para trabalho",
-    "contact.subtitle": "Tem um projeto em mente? Fale comigo por WhatsApp.",
+    "contact.subtitle_line1": "Tem um projeto em mente?",
+    "contact.subtitle_line2": "Fale comigo por WhatsApp.",
     "contact.cta_whatsapp": "Chamar no WhatsApp",
 
     // Floating
@@ -85,7 +86,8 @@ const translations: Record<Language, Record<string, string>> = {
     // Contact
     "contact.title_line1": "I'm available",
     "contact.title_line2": "for work",
-    "contact.subtitle": "Have a project in mind? Reach me on WhatsApp.",
+    "contact.subtitle_line1": "Have a project in mind?",
+    "contact.subtitle_line2": "Reach me on WhatsApp.",
     "contact.cta_whatsapp": "Chat on WhatsApp",
 
     // Floating

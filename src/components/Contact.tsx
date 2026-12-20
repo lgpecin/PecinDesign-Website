@@ -65,7 +65,7 @@ const Contact = () => {
           alt=""
           width={112}
           height={150}
-          className="absolute left-0 top-0 h-full w-auto -translate-x-[68%] 2xl:-translate-x-[40%] opacity-50 select-none"
+          className="absolute left-0 top-0 h-full w-auto -translate-x-[74%] 2xl:-translate-x-[48%] opacity-50 select-none"
           loading="lazy"
           decoding="async"
         />
@@ -74,7 +74,7 @@ const Contact = () => {
           alt=""
           width={112}
           height={150}
-          className="absolute right-0 top-0 h-full w-auto translate-x-[68%] 2xl:translate-x-[40%] opacity-50 select-none"
+          className="absolute right-0 top-0 h-full w-auto translate-x-[74%] 2xl:translate-x-[48%] opacity-50 select-none"
           loading="lazy"
           decoding="async"
         />
@@ -134,25 +134,26 @@ const Contact = () => {
         </g>
       </svg>
 
-      <div className="max-w-[940px] mx-auto px-6 relative z-10">
+      <div className="max-w-[1020px] mx-auto px-6 relative z-10">
         <AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 items-center">
-            {/* Left Column: Photorealistic Interactive Retro CRT Computer */}
-            <div className="md:col-span-5 flex justify-center md:justify-start">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6 items-center">
+            {/* Left Column: Dual-Monitor Retro PC Desk Setup */}
+            <div className="md:col-span-6 lg:col-span-7 flex justify-center md:justify-start">
               <RetroComputerBuddy onHighlightCTA={triggerCtaPulse} />
             </div>
 
             {/* Right Column: Right-aligned Title, Subtitle, CTA & Socials */}
-            <div className="md:col-span-7 flex flex-col items-center md:items-end text-center md:text-right">
+            <div className="md:col-span-6 lg:col-span-5 flex flex-col items-center md:items-end text-center md:text-right">
               {/* Title */}
-              <h2 className="font-boldonse text-2xl sm:text-3xl lg:text-[38px] text-white mb-6 sm:mb-7 tracking-wide flex flex-col items-center md:items-end gap-3 sm:gap-4 leading-[1.35] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+              <h2 className="font-boldonse text-2xl sm:text-3xl lg:text-[36px] text-white mb-6 sm:mb-7 tracking-wide flex flex-col items-center md:items-end gap-3 sm:gap-4 leading-[1.35] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
                 <span className="block md:whitespace-nowrap">{t("contact.title_line1")}</span>
                 <span className="block md:whitespace-nowrap">{t("contact.title_line2")}</span>
               </h2>
 
               {/* Subtitle */}
-              <p className="text-neutral-200/90 text-sm sm:text-base md:text-lg mb-8 sm:mb-9 font-normal max-w-md drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-                {t("contact.subtitle")}
+              <p className="text-neutral-200/90 text-sm sm:text-base md:text-lg mb-8 sm:mb-9 font-normal max-w-md drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] leading-relaxed">
+                <span className="block">{t("contact.subtitle_line1")}</span>
+                <span className="block">{t("contact.subtitle_line2")}</span>
               </p>
 
               {/* WhatsApp CTA Button */}
