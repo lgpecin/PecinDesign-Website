@@ -25,6 +25,103 @@ interface PostItNote {
 }
 
 let sharedVoiceCtx: AudioContext | null = null;
+let sharedNoiseBuffer: AudioBuffer | null = null;
+
+const getNoiseBuffer = (ctx: AudioContext): AudioBuffer => {
+  if (sharedNoiseBuffer && sharedNoiseBuffer.sampleRate === ctx.sampleRate) {
+    return sharedNoiseBuffer;
+  }
+  const length = Math.ceil(ctx.sampleRate * 0.06);
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  sharedNoiseBuffer = buffer;
+  return buffer;
+};
+
+/**
+ * Synthesizes a tactile vintage mechanical keyboard switch press (click + bottom-out thock).
+ */
+const triggerKeyClack = (ctx: AudioContext) => {
+  const now = ctx.currentTime;
+  const jitter = 0.92 + Math.random() * 0.16;
+  const noiseBuffer = getNoiseBuffer(ctx);
+
+  // Layer 1: Tactile switch click
+  const clickSource = ctx.createBufferSource();
+  clickSource.buffer = noiseBuffer;
+  const clickFilter = ctx.createBiquadFilter();
+  clickFilter.type = "bandpass";
+  clickFilter.frequency.setValueAtTime(2800 * jitter, now);
+  clickFilter.Q.setValueAtTime(2.2, now);
+  const clickGain = ctx.createGain();
+  clickGain.gain.setValueAtTime(0.001, now);
+  clickGain.gain.linearRampToValueAtTime(0.24, now + 0.0015);
+  clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.016);
+  clickSource.connect(clickFilter);
+  clickFilter.connect(clickGain);
+  clickGain.connect(ctx.destination);
+  clickSource.start(now);
+  clickSource.stop(now + 0.018);
+
+  // Layer 2: Plastic keycap bottom-out thock
+  const thockTime = now + 0.011;
+  const thockSource = ctx.createBufferSource();
+  thockSource.buffer = noiseBuffer;
+  const thockFilter = ctx.createBiquadFilter();
+  thockFilter.type = "bandpass";
+  thockFilter.frequency.setValueAtTime(760 * jitter, thockTime);
+  thockFilter.Q.setValueAtTime(1.5, thockTime);
+  const thockGain = ctx.createGain();
+  thockGain.gain.setValueAtTime(0.001, thockTime);
+  thockGain.gain.linearRampToValueAtTime(0.17, thockTime + 0.002);
+  thockGain.gain.exponentialRampToValueAtTime(0.001, thockTime + 0.034);
+  thockSource.connect(thockFilter);
+  thockFilter.connect(thockGain);
+  thockGain.connect(ctx.destination);
+  thockSource.start(thockTime);
+  thockSource.stop(thockTime + 0.04);
+
+  // Damped plastic body knock
+  const knockOsc = ctx.createOscillator();
+  knockOsc.type = "triangle";
+  knockOsc.frequency.setValueAtTime(210 * jitter, thockTime);
+  knockOsc.frequency.exponentialRampToValueAtTime(92, thockTime + 0.036);
+  const knockGain = ctx.createGain();
+  knockGain.gain.setValueAtTime(0.001, thockTime);
+  knockGain.gain.linearRampToValueAtTime(0.14, thockTime + 0.002);
+  knockGain.gain.exponentialRampToValueAtTime(0.001, thockTime + 0.038);
+  knockOsc.connect(knockGain);
+  knockGain.connect(ctx.destination);
+  knockOsc.start(thockTime);
+  knockOsc.stop(thockTime + 0.042);
+};
+
+const playKeyPressSound = () => {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!sharedVoiceCtx || sharedVoiceCtx.state === "closed") {
+      sharedVoiceCtx = new AudioCtx();
+    }
+    const ctx = sharedVoiceCtx;
+    if (ctx.state === "running") {
+      triggerKeyClack(ctx);
+    } else {
+      void ctx
+        .resume()
+        .then(() => triggerKeyClack(ctx))
+        .catch(() => {});
+    }
+  } catch {
+    // Ignore audio errors when restricted by browser policy
+  }
+};
 
 /**
  * Plays a warm, low-mid Undertale/Sans-style retro speech blip.
@@ -321,7 +418,7 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   }, [activeNoteId]);
 
   const handleOptionClick = (optionId: QuickOption["id"]) => {
-    unlockAudio();
+    playKeyPressSound();
     if (optionId === "quote") {
       speak(copy.replies.quote, "excited");
       onHighlightCTA?.();
