@@ -393,7 +393,7 @@ const MatrixSymbolsRain = () => {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="absolute inset-0 w-full h-full pointer-events-none z-[1] opacity-80"
+      className="absolute inset-0 w-full h-full pointer-events-none z-[1] opacity-50"
       style={{
         maskImage:
           "radial-gradient(ellipse 38% 36% at 50% 29%, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0.68) 58%, rgba(0,0,0,1) 100%)",
