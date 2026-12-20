@@ -77,6 +77,7 @@ interface Project {
 
 const Index = () => {
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
+  const [openingProjectId, setOpeningProjectId] = useState<string | null>(null);
   const [loadingProjectId, setLoadingProjectId] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string; projectIndex: number; mediaIndex: number } | null>(null);
   const flowerRef = useRef<HTMLDivElement>(null);
@@ -193,8 +194,9 @@ const Index = () => {
     gcTime: 5 * 60 * 1000
   });
 
-  // Preload project images before opening modal dialog
+  // Play folder-open animation and preload project images before opening modal dialog
   const handleProjectClick = async (proj: Project, originalIndex: number) => {
+    setOpeningProjectId(proj.id);
     setLoadingProjectId(proj.id);
     const urls: string[] = [];
     if (proj.bannerImage) urls.push(proj.bannerImage);
@@ -214,11 +216,16 @@ const Index = () => {
       });
     });
 
-    const timeout = new Promise(resolve => setTimeout(resolve, 1200));
-    await Promise.race([Promise.all(promises), timeout]);
+    const preloadRace = Promise.race([
+      Promise.all(promises),
+      new Promise(resolve => setTimeout(resolve, 900)),
+    ]);
+    const minAnim = new Promise(resolve => setTimeout(resolve, 280));
+    await Promise.all([preloadRace, minAnim]);
 
     setLoadingProjectId(null);
     setSelectedProject(originalIndex);
+    setOpeningProjectId(null);
   };
 
   const project = selectedProject !== null ? projects[selectedProject] : null;
@@ -316,7 +323,7 @@ const Index = () => {
               <div className="text-center py-12 text-neutral-600">{t("projects.empty")}</div>
             ) : (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 max-w-7xl mx-auto px-1 sm:px-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-5 sm:gap-7 md:gap-9 max-w-5xl mx-auto px-2 sm:px-6">
                   {displayedProjects.map((proj, index) => {
                     const originalIndex = projects.findIndex(p => p.id === proj.id);
                     return (
@@ -324,6 +331,7 @@ const Index = () => {
                         <ProjectCard
                           {...proj}
                           isLoading={loadingProjectId === proj.id}
+                          isOpening={openingProjectId === proj.id}
                           onClick={() => handleProjectClick(proj, originalIndex)}
                         />
                       </AnimatedSection>
@@ -337,7 +345,7 @@ const Index = () => {
                     href={settings.behance_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3.5 px-7 sm:px-9 py-3 sm:py-3.5 rounded-full font-boldonse text-sm sm:text-lg md:text-xl bg-[#0a0c0e] hover:bg-[#181b1f] text-[#ccff00] shadow-[0_10px_30px_rgba(0,0,0,0.22)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.32)] transition-all duration-300 hover:scale-105 active:scale-95"
+                    className="inline-flex items-center gap-3.5 px-7 sm:px-9 py-3 sm:py-3.5 rounded-none font-boldonse text-sm sm:text-lg md:text-xl bg-[#0a0c0e] hover:bg-[#181b1f] text-[#ccff00] shadow-[0_10px_30px_rgba(0,0,0,0.22)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.32)] transition-all duration-300 hover:scale-105 active:scale-95"
                   >
                     <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-[#ccff00] flex items-center justify-center shrink-0">
                       <BehanceIcon className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
@@ -356,9 +364,9 @@ const Index = () => {
       <FloatingWhatsApp />
 
       <Dialog open={selectedProject !== null} onOpenChange={() => setSelectedProject(null)}>
-        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto duration-300">
           {project && (
-            <div className="space-y-12">
+            <div className="space-y-12 animate-folder-content-reveal">
               <div>
                 <DialogTitle className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
                   {project.title}

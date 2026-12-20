@@ -8,7 +8,7 @@ const Navigation = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 pt-4 px-4 sm:py-4 sm:px-10 pointer-events-none">
       <div className="max-w-7xl mx-auto flex items-center justify-end">
         {/* Language Switcher (PT / EN) */}
-        <div className="pointer-events-auto flex items-center gap-1 bg-[#141517]/85 backdrop-blur-md border border-white/20 rounded-full p-1 shadow-md">
+        <div className="animate-hero-nav pointer-events-auto flex items-center gap-1 bg-[#141517]/85 backdrop-blur-md border border-white/20 rounded-full p-1 shadow-md">
           <button
             type="button"
             onClick={() => setLanguage("pt")}

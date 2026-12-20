@@ -49,7 +49,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Contact
     "contact.title_line1": "Estou disponível",
-    "contact.title_line2": "para trabalhos",
+    "contact.title_line2": "para trabalho",
     "contact.subtitle": "Tem um projeto em mente? Fale comigo por WhatsApp.",
     "contact.cta_whatsapp": "Chamar no WhatsApp",
 

@@ -39,7 +39,7 @@ const Contact = () => {
         <AnimatedSection>
           <div className="max-w-2xl mx-auto text-center flex flex-col items-center">
             {/* Title */}
-            <h2 className="font-boldonse text-2xl sm:text-4xl md:text-5xl text-white mb-5 sm:mb-6 tracking-wide leading-[1.4] sm:leading-[1.45]">
+            <h2 className="font-boldonse text-2xl sm:text-4xl md:text-5xl text-white mb-6 sm:mb-7 tracking-wide flex flex-col items-center gap-2.5 sm:gap-3.5 leading-[1.35]">
               <span className="block">{t("contact.title_line1")}</span>
               <span className="block">{t("contact.title_line2")}</span>
             </h2>
@@ -54,7 +54,7 @@ const Contact = () => {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3.5 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#008753] hover:bg-[#009e60] text-white rounded-xl sm:rounded-2xl text-base sm:text-lg font-bold shadow-[0_10px_30px_rgba(0,135,83,0.4)] hover:shadow-[0_15px_40px_rgba(0,135,83,0.6)] transition-all duration-300 hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-3.5 px-8 sm:px-10 py-3.5 sm:py-4 bg-[#008753] hover:bg-[#009e60] text-white rounded-none text-base sm:text-lg font-bold shadow-[0_10px_30px_rgba(0,135,83,0.4)] hover:shadow-[0_15px_40px_rgba(0,135,83,0.6)] transition-all duration-300 hover:scale-105 active:scale-95"
             >
               <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white shrink-0" />
               <span>{t("contact.cta_whatsapp")}</span>

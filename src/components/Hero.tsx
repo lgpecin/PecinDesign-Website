@@ -7,6 +7,7 @@ import BehanceIcon from "@/components/icons/BehanceIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import InfiniteCarousel from "@/components/InfiniteCarousel";
 import FloatingHeroIcons from "@/components/FloatingHeroIcons";
+import MatrixSymbolsRain from "@/components/MatrixSymbolsRain";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const SELECTION_HANDLES = [
@@ -168,6 +169,9 @@ const Hero = () => {
         />
       </div>
 
+      {/* Matrix Falling Symbols Rain (stars, moons, bolts, sparkles...) */}
+      <MatrixSymbolsRain />
+
       {/* Floating Draggable SVG Icons */}
       <FloatingHeroIcons containerRef={heroRef} />
 
@@ -182,7 +186,7 @@ const Hero = () => {
             height={657}
             loading="eager"
             decoding="async"
-            className="h-14 sm:h-20 md:h-24 w-auto drop-shadow-lg"
+            className="h-14 sm:h-20 md:h-24 w-auto animate-logo-pulse"
           />
         </div>
 
@@ -222,23 +226,32 @@ const Hero = () => {
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-boldonse whitespace-nowrap inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-10 py-3 sm:py-4 bg-[#00a166] hover:bg-[#00c17a] text-white rounded-xl sm:rounded-2xl text-base sm:text-xl md:text-2xl shadow-[0_8px_25px_rgba(0,161,102,0.45)] hover:shadow-[0_12px_35px_rgba(0,161,102,0.65)] transition-all duration-300 hover:scale-[1.03] active:scale-95"
+            className="font-boldonse whitespace-nowrap relative overflow-hidden inline-flex items-center justify-center gap-2.5 sm:gap-3 px-7 sm:px-10 py-3 sm:py-4 bg-[#00a166] hover:bg-[#00c17a] text-white rounded-none text-base sm:text-xl md:text-2xl shadow-[0_8px_25px_rgba(0,161,102,0.45)] hover:shadow-[0_12px_35px_rgba(0,161,102,0.65)] transition-all duration-300 hover:scale-[1.03] active:scale-95"
           >
-            <WhatsAppIcon className="w-5 h-5 sm:w-7 sm:h-7 text-white shrink-0" />
-            <span>{t("hero.cta_whatsapp")}</span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 w-[45%] animate-btn-shiny"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%)",
+              }}
+            />
+            <WhatsAppIcon className="relative z-10 w-5 h-5 sm:w-7 sm:h-7 text-white shrink-0" />
+            <span className="relative z-10">{t("hero.cta_whatsapp")}</span>
           </a>
         </div>
 
         {/* Centered Social Icons */}
-        <div className="flex items-center justify-center gap-3.5 sm:gap-4 animate-hero-socials pointer-events-auto">
-          {socialItems.map(({ href, label, Icon }) => (
+        <div className="flex items-center justify-center gap-3.5 sm:gap-4 pointer-events-auto">
+          {socialItems.map(({ href, label, Icon }, idx) => (
             <a
               key={label}
               href={href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#141517]/85 border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-[#00ff88] transition-all hover:scale-110 shadow-sm"
+              className="animate-hero-social-item w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-[#141517]/85 border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-[#00ff88] transition-all hover:scale-110 shadow-sm"
+              style={{ animationDelay: `${260 + idx * 45}ms` }}
             >
               <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
             </a>

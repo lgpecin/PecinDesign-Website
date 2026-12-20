@@ -24,7 +24,7 @@ const FLOATING_ICONS: readonly FloatingIconConfig[] = [
     height: 170,
     positionClass: "left-[4%] sm:left-[7%] md:left-[10%] top-[10%] sm:top-[12%]",
     sizeClass: "w-20 sm:w-28 md:w-36",
-    popDelay: "100ms",
+    popDelay: "220ms",
     floatDuration: "6.4s",
     floatDelay: "0s",
   },
@@ -35,7 +35,7 @@ const FLOATING_ICONS: readonly FloatingIconConfig[] = [
     height: 170,
     positionClass: "right-[5%] sm:right-[9%] md:right-[13%] top-[12%] sm:top-[14%]",
     sizeClass: "w-11 sm:w-16 md:w-20",
-    popDelay: "200ms",
+    popDelay: "290ms",
     floatDuration: "5.6s",
     floatDelay: "0.4s",
   },
@@ -46,7 +46,7 @@ const FLOATING_ICONS: readonly FloatingIconConfig[] = [
     height: 170,
     positionClass: "left-[3%] sm:left-[6%] md:left-[9%] top-[34%] sm:top-[38%]",
     sizeClass: "w-12 sm:w-16 md:w-20",
-    popDelay: "300ms",
+    popDelay: "360ms",
     floatDuration: "6.9s",
     floatDelay: "0.8s",
   },
@@ -57,7 +57,7 @@ const FLOATING_ICONS: readonly FloatingIconConfig[] = [
     height: 170,
     positionClass: "right-[4%] sm:right-[7%] md:right-[10%] top-[32%] sm:top-[36%]",
     sizeClass: "w-14 sm:w-20 md:w-24",
-    popDelay: "400ms",
+    popDelay: "430ms",
     floatDuration: "6.1s",
     floatDelay: "0.2s",
   },
@@ -183,24 +183,32 @@ const FloatingHeroIcons = ({ containerRef }: FloatingHeroIconsProps) => {
               style={{ animationDelay: item.popDelay }}
             >
               <div
-                className={`animate-hero-icon-float transition-transform duration-200 ${
+                className={
                   isDragging
-                    ? "scale-110 opacity-100 drop-shadow-[0_0_16px_rgba(0,255,136,0.45)]"
-                    : "opacity-90 hover:opacity-100 hover:scale-110 drop-shadow-[0_0_10px_rgba(0,255,136,0.22)] hover:drop-shadow-[0_0_16px_rgba(0,255,136,0.45)]"
-                }`}
-                style={floatStyle}
+                    ? "animate-hero-icon-pickup drop-shadow-[0_18px_22px_rgba(0,0,0,0.65)] drop-shadow-[0_0_20px_rgba(0,255,136,0.55)]"
+                    : "transition-[transform,filter] duration-300 ease-out hover:scale-110"
+                }
               >
-                <img
-                  src={item.src}
-                  alt=""
-                  aria-hidden="true"
-                  width={item.width}
-                  height={item.height}
-                  draggable={false}
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-auto block pointer-events-none select-none"
-                />
+                <div
+                  className={`animate-hero-icon-float transition-opacity duration-200 ${
+                    isDragging
+                      ? "opacity-100"
+                      : "opacity-90 hover:opacity-100 drop-shadow-[0_0_10px_rgba(0,255,136,0.22)] hover:drop-shadow-[0_0_16px_rgba(0,255,136,0.45)]"
+                  }`}
+                  style={floatStyle}
+                >
+                  <img
+                    src={item.src}
+                    alt=""
+                    aria-hidden="true"
+                    width={item.width}
+                    height={item.height}
+                    draggable={false}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full h-auto block pointer-events-none select-none"
+                  />
+                </div>
               </div>
             </div>
           </div>
