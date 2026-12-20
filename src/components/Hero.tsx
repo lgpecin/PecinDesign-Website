@@ -259,10 +259,12 @@ const Hero = () => {
         </div>
 
         {/* Short Intro Text */}
-        <p className="mt-6 sm:mt-8 max-w-md sm:max-w-xl mx-auto text-xs sm:text-sm md:text-[15px] text-white/85 leading-relaxed animate-hero-socials">
+        <p className="mt-6 sm:mt-8 max-w-md sm:max-w-2xl mx-auto text-xs sm:text-sm md:text-[15px] text-white/85 leading-relaxed animate-hero-socials">
           {t("hero.intro_p1")}
           <span className="text-[#00ff88] font-bold">{t("hero.intro_highlight1")}</span>
           {t("hero.intro_p2")}
+          <br />
+          {t("hero.intro_p2_b")}
           <span className="text-[#00ff88] font-bold">{t("hero.intro_highlight2")}</span>
           {t("hero.intro_p3")}
         </p>

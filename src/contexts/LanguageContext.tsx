@@ -31,7 +31,8 @@ const translations: Record<Language, Record<string, string>> = {
     "hero.cta_whatsapp": "Fale comigo!",
     "hero.intro_p1": "Opa, tudo bom? ",
     "hero.intro_highlight1": "Leonardo Pecin",
-    "hero.intro_p2": " aqui, sou apaixonado em dar vida a ",
+    "hero.intro_p2": " aqui, sou apaixonado em dar vida",
+    "hero.intro_p2_b": "a ",
     "hero.intro_highlight2": "todo tipo de projeto",
     "hero.intro_p3": ", dá uma olhada na minha bagagem:",
 
@@ -67,7 +68,8 @@ const translations: Record<Language, Record<string, string>> = {
     "hero.cta_whatsapp": "Let's talk!",
     "hero.intro_p1": "Hey, what's up? ",
     "hero.intro_highlight1": "Leonardo Pecin",
-    "hero.intro_p2": " here, I'm passionate about bringing ",
+    "hero.intro_p2": " here, I'm passionate about bringing",
+    "hero.intro_p2_b": "",
     "hero.intro_highlight2": "all kinds of projects",
     "hero.intro_p3": " to life — take a look at my work:",
 
