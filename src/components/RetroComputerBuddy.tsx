@@ -203,6 +203,72 @@ const playSansBlip = (eerie = false) => {
   }
 };
 
+const playGlitchBurstSound = () => {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!sharedVoiceCtx || sharedVoiceCtx.state === "closed") {
+      sharedVoiceCtx = new AudioCtx();
+    }
+    const ctx = sharedVoiceCtx;
+
+    const trigger = () => {
+      const now = ctx.currentTime;
+      const noiseLen = Math.ceil(ctx.sampleRate * 0.28);
+      const noiseBuf = ctx.createBuffer(1, noiseLen, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < noiseLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * (i % 90 < 25 ? 1 : 0.3);
+      }
+
+      const noiseSrc = ctx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.setValueAtTime(1400, now);
+      bp.frequency.exponentialRampToValueAtTime(280, now + 0.28);
+      bp.Q.setValueAtTime(1.4, now);
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.001, now);
+      nGain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      noiseSrc.connect(bp);
+      bp.connect(nGain);
+      nGain.connect(ctx.destination);
+      noiseSrc.start(now);
+      noiseSrc.stop(now + 0.3);
+
+      const buzz = ctx.createOscillator();
+      buzz.type = "sawtooth";
+      buzz.frequency.setValueAtTime(135, now);
+      buzz.frequency.exponentialRampToValueAtTime(42, now + 0.3);
+      const bFilter = ctx.createBiquadFilter();
+      bFilter.type = "lowpass";
+      bFilter.frequency.setValueAtTime(480, now);
+      const bGain = ctx.createGain();
+      bGain.gain.setValueAtTime(0.001, now);
+      bGain.gain.linearRampToValueAtTime(0.09, now + 0.01);
+      bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.31);
+      buzz.connect(bFilter);
+      bFilter.connect(bGain);
+      bGain.connect(ctx.destination);
+      buzz.start(now);
+      buzz.stop(now + 0.32);
+    };
+
+    if (ctx.state === "running") {
+      trigger();
+    } else {
+      void ctx.resume().then(trigger).catch(() => {});
+    }
+  } catch {
+    // Ignore audio errors when restricted by browser policy
+  }
+};
+
 const unlockAudio = () => {
   try {
     const AudioCtx =
@@ -224,6 +290,7 @@ const DIALOGUE = {
   pt: {
     greeting: "Olá humano, posso te ajudar?",
     closeNote: "Fechar nota",
+    exitSecretLabel: "Sair do modo secreto",
     options: [
       { id: "quote", label: "ORÇAMENTO" },
       { id: "services", label: "SERVIÇOS" },
@@ -315,6 +382,7 @@ const DIALOGUE = {
   en: {
     greeting: "Hello human, can I help you?",
     closeNote: "Close note",
+    exitSecretLabel: "Exit secret mode",
     options: [
       { id: "quote", label: "QUOTE" },
       { id: "services", label: "WORK" },
@@ -524,6 +592,32 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [activeNoteId]);
 
+  useEffect(() => {
+    const html = document.documentElement;
+    let timer = 0;
+
+    if (secretMode) {
+      html.classList.add("yuro-secret-mode", "yuro-glitch-entry");
+      timer = window.setTimeout(() => {
+        html.classList.remove("yuro-glitch-entry");
+      }, 700);
+    } else {
+      html.classList.remove("yuro-secret-mode", "yuro-glitch-entry");
+    }
+
+    return () => {
+      if (timer) window.clearTimeout(timer);
+      html.classList.remove("yuro-secret-mode", "yuro-glitch-entry");
+    };
+  }, [secretMode]);
+
+  const handleExitSecretMode = () => {
+    playKeyPressSound();
+    whoClickCountRef.current = 0;
+    setSecretMode(false);
+    speak(copy.greeting, "idle");
+  };
+
   const handleOptionClick = (optionId: QuickOption["id"]) => {
     playKeyPressSound();
     if (optionId === "quote") {
@@ -540,6 +634,7 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
       const step = copy.whoSequence[stepIdx];
       whoClickCountRef.current += 1;
       if (step.triggerSecret) {
+        playGlitchBurstSound();
         setSecretMode(true);
       }
       speak(step.text, step.expression);
@@ -1004,6 +1099,89 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
               </div>
             </div>
           </div>,
+          document.body
+        )}
+
+      {/* Secret Mode Site-wide Glitch Overlay + Metallic Red "X" Emergency Exit Box */}
+      {secretMode &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <>
+            {/* Ominous full-viewport vignette, scanlines & drifting tear bar */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-0 z-[75] overflow-hidden"
+            >
+              <div
+                className="absolute inset-0 yuro-vignette-pulse"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at center, transparent 40%, rgba(35, 0, 6, 0.52) 76%, rgba(8, 0, 2, 0.88) 100%)",
+                }}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "repeating-linear-gradient(to bottom, rgba(255,30,50,0.06) 0px, rgba(255,30,50,0.06) 1px, transparent 1px, transparent 4px)",
+                }}
+              />
+              <div
+                className="absolute inset-x-0 h-[5px] yuro-scan-tear"
+                style={{
+                  background:
+                    "linear-gradient(90deg, transparent 0%, rgba(255,42,60,0.55) 22%, rgba(255,150,160,0.85) 50%, rgba(255,42,60,0.45) 78%, transparent 100%)",
+                  boxShadow: "0 0 18px rgba(255, 42, 60, 0.55)",
+                }}
+              />
+            </div>
+
+            {/* Brushed-steel metallic emergency box with glossy red "X" exit button */}
+            <div
+              data-testid="secret-exit-box"
+              className="fixed bottom-5 right-5 z-[90] w-[76px] h-[76px] sm:w-[84px] sm:h-[84px] p-2.5 flex items-center justify-center rounded-[5px] border border-[#8d969e]/70 shadow-[0_14px_34px_rgba(0,0,0,0.9),0_0_24px_rgba(255,30,50,0.28),inset_0_1px_1px_rgba(255,255,255,0.4),inset_0_-2px_4px_rgba(0,0,0,0.65)] select-none"
+              style={{
+                background:
+                  "linear-gradient(145deg, #6e757c 0%, #3c4248 42%, #272c30 78%, #4e555b 100%)",
+              }}
+            >
+              {/* 4 Corner Slotted Metallic Screws */}
+              {[
+                "top-1.5 left-1.5 rotate-12",
+                "top-1.5 right-1.5 -rotate-45",
+                "bottom-1.5 left-1.5 rotate-[32deg]",
+                "bottom-1.5 right-1.5 -rotate-12",
+              ].map((pos, idx) => (
+                <span
+                  key={idx}
+                  aria-hidden="true"
+                  className={`absolute ${pos} w-2 h-2 rounded-full border border-[#181b1e] shadow-[inset_0_1px_1px_rgba(255,255,255,0.35)] flex items-center justify-center`}
+                  style={{
+                    background: "radial-gradient(circle at 35% 35%, #9aa2aa 0%, #444a50 75%)",
+                  }}
+                >
+                  <span className="w-full h-[1px] bg-[#16191c]/85" />
+                </span>
+              ))}
+
+              {/* Recessed Dark Steel Inner Housing */}
+              <div className="w-full h-full rounded-[3px] bg-[#15181b] p-1 border border-black/80 shadow-[inset_0_2px_6px_rgba(0,0,0,0.95)] flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={handleExitSecretMode}
+                  aria-label={copy.exitSecretLabel}
+                  title={copy.exitSecretLabel}
+                  className="relative w-full h-full rounded-[3px] border border-[#ff707c]/65 flex items-center justify-center font-mono font-black text-xl sm:text-2xl text-white tracking-wider shadow-[inset_0_2px_3px_rgba(255,255,255,0.45),0_4px_0_#5c040c,0_8px_18px_rgba(220,20,40,0.6)] hover:brightness-110 active:translate-y-[3px] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.4),0_1px_0_#5c040c,0_3px_10px_rgba(220,20,40,0.5)] transition-all duration-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #ff3b4c 0%, #d91426 52%, #9a0816 100%)",
+                  }}
+                >
+                  <span className="drop-shadow-[0_2px_2px_rgba(0,0,0,0.65)]">X</span>
+                </button>
+              </div>
+            </div>
+          </>,
           document.body
         )}
     </div>

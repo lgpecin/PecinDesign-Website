@@ -56,7 +56,7 @@ const FloatingWhatsApp = () => {
       href={whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className={`fixed bottom-6 right-6 z-50 transition-[opacity,transform] duration-200 ease-out will-change-transform md:hover:scale-110 active:scale-[0.97] ${
+      className={`yuro-hide-in-secret fixed bottom-6 right-6 z-50 transition-[opacity,transform] duration-200 ease-out will-change-transform md:hover:scale-110 active:scale-[0.97] ${
         isVisible ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
       }`}
       aria-label={t("floating.whatsapp")}
