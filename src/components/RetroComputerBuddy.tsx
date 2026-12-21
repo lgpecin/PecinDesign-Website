@@ -4,6 +4,8 @@ import { X } from "lucide-react";
 import retroPcImg from "@/assets/redesign/retro-pc-realistic.webp";
 import retroSideMonitorImg from "@/assets/redesign/retro-side-monitor.webp";
 import retroWoodenDeskImg from "@/assets/redesign/retro-wooden-desk.webp";
+import deskDrawerLeftImg from "@/assets/redesign/desk-drawer-left.webp";
+import deskDrawerRightImg from "@/assets/redesign/desk-drawer-right.webp";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 type Expression = "idle" | "happy" | "curious" | "excited" | "uneasy" | "creepy";
@@ -269,6 +271,81 @@ const playGlitchBurstSound = () => {
   }
 };
 
+/**
+ * Synthesizes realistic wooden drawer friction + soft wooden thump when closed.
+ */
+const playDrawerSound = (opening: boolean) => {
+  try {
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+
+    if (!sharedVoiceCtx || sharedVoiceCtx.state === "closed") {
+      sharedVoiceCtx = new AudioCtx();
+    }
+    const ctx = sharedVoiceCtx;
+
+    const trigger = () => {
+      const now = ctx.currentTime;
+      const duration = opening ? 0.24 : 0.2;
+      const length = Math.ceil(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        // Subtle textured scrape modulation for realistic wood-on-wood slide
+        const grain = 0.65 + 0.35 * Math.sin(i * 0.04);
+        data[i] = (Math.random() * 2 - 1) * grain;
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(opening ? 320 : 540, now);
+      filter.frequency.exponentialRampToValueAtTime(opening ? 620 : 240, now + duration);
+      filter.Q.setValueAtTime(1.8, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+      gain.gain.linearRampToValueAtTime(0.08, now + duration - 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + duration + 0.02);
+
+      // Soft low wooden thump when closing
+      if (!opening) {
+        const thumpTime = now + duration - 0.045;
+        const osc = ctx.createOscillator();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(110, thumpTime);
+        osc.frequency.exponentialRampToValueAtTime(58, thumpTime + 0.08);
+        const tGain = ctx.createGain();
+        tGain.gain.setValueAtTime(0.001, thumpTime);
+        tGain.gain.linearRampToValueAtTime(0.14, thumpTime + 0.006);
+        tGain.gain.exponentialRampToValueAtTime(0.001, thumpTime + 0.09);
+        osc.connect(tGain);
+        tGain.connect(ctx.destination);
+        osc.start(thumpTime);
+        osc.stop(thumpTime + 0.1);
+      }
+    };
+
+    if (ctx.state === "running") {
+      trigger();
+    } else {
+      void ctx.resume().then(trigger).catch(() => {});
+    }
+  } catch {
+    // Ignore audio errors when restricted by browser policy
+  }
+};
+
 const unlockAudio = () => {
   try {
     const AudioCtx =
@@ -291,6 +368,20 @@ const DIALOGUE = {
     greeting: "Olá humano, posso te ajudar?",
     closeNote: "Fechar nota",
     exitSecretLabel: "Sair do modo secreto",
+    openLeftDrawer: "Abrir gaveta esquerda",
+    closeLeftDrawer: "Fechar gaveta esquerda",
+    openRightDrawer: "Abrir gaveta direita",
+    closeRightDrawer: "Fechar gaveta direita",
+    floppyLabel: "Inspecionar disquete antigo",
+    tapeLabel: "Inspecionar fita cassete",
+    drawerReplies: {
+      leftOpen: "Ei! Mexendo nas minhas gavetas?! Aí só tem disquete velho e tralha do Leo.",
+      leftFloppy: "NÃO ABRE ESSE DISQUETE! É o backup do 'final_FINAL_v9_agora_vai.psd'!",
+      rightOpen: "Hã... melhor fechar essa gaveta aí. Tem uma fita estranha que o Leo guardou.",
+      rightTape: "Fita #04... 'Não escute depois da meia-noite.' Melhor deixar quieta...",
+      rightTapeSecret: "Você encontrou a fita do Yuro... ela ainda está gravando.",
+      close: "Ufa, obrigado por fechar.",
+    },
     options: [
       { id: "quote", label: "ORÇAMENTO" },
       { id: "services", label: "SERVIÇOS" },
@@ -383,6 +474,20 @@ const DIALOGUE = {
     greeting: "Hello human, can I help you?",
     closeNote: "Close note",
     exitSecretLabel: "Exit secret mode",
+    openLeftDrawer: "Open left drawer",
+    closeLeftDrawer: "Close left drawer",
+    openRightDrawer: "Open right drawer",
+    closeRightDrawer: "Close right drawer",
+    floppyLabel: "Inspect old floppy disk",
+    tapeLabel: "Inspect cassette tape",
+    drawerReplies: {
+      leftOpen: "Hey! Digging through my drawers?! That's just old floppies and Leo's clutter.",
+      leftFloppy: "DON'T OPEN THAT FLOPPY! It's the backup of 'final_FINAL_v9_for_real.psd'!",
+      rightOpen: "Uh... better close that drawer. Leo hid a weird tape in there.",
+      rightTape: "Tape #04... 'Do not play after midnight.' Better leave it alone...",
+      rightTapeSecret: "You found Yuro's tape... it is still recording.",
+      close: "Phew, thanks for closing it.",
+    },
     options: [
       { id: "quote", label: "QUOTE" },
       { id: "services", label: "WORK" },
@@ -494,6 +599,10 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   const [secretMode, setSecretMode] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
+  const [openDrawers, setOpenDrawers] = useState<{ left: boolean; right: boolean }>({
+    left: false,
+    right: false,
+  });
 
   const quoteIdxRef = useRef(0);
   const servicesIdxRef = useRef(0);
@@ -616,6 +725,34 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
     whoClickCountRef.current = 0;
     setSecretMode(false);
     speak(copy.greeting, "idle");
+  };
+
+  const toggleDrawer = (side: "left" | "right") => {
+    const nextOpen = !openDrawers[side];
+    playDrawerSound(nextOpen);
+    setOpenDrawers((prev) => ({ ...prev, [side]: nextOpen }));
+
+    if (nextOpen) {
+      if (side === "left") {
+        speak(copy.drawerReplies.leftOpen, secretMode ? "creepy" : "curious");
+      } else {
+        speak(copy.drawerReplies.rightOpen, secretMode ? "creepy" : "uneasy");
+      }
+    } else {
+      speak(copy.drawerReplies.close, secretMode ? "creepy" : "happy");
+    }
+  };
+
+  const handleDrawerItemClick = (item: "floppy" | "tape") => {
+    playKeyPressSound();
+    if (item === "floppy") {
+      speak(copy.drawerReplies.leftFloppy, secretMode ? "creepy" : "excited");
+    } else {
+      speak(
+        secretMode ? copy.drawerReplies.rightTapeSecret : copy.drawerReplies.rightTape,
+        secretMode ? "creepy" : "uneasy"
+      );
+    }
   };
 
   const handleOptionClick = (optionId: QuickOption["id"]) => {
@@ -1006,30 +1143,183 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
         </div>
       </div>
 
-      {/* Realistic Two-Drawer Dark Walnut Wooden Desk */}
-      <div
-        className="relative w-full z-0 pointer-events-none select-none max-md:[mask-image:linear-gradient(to_bottom,black_36%,transparent_98%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,black_36%,transparent_98%)]"
-        aria-hidden="true"
-      >
+      {/* Realistic Two-Drawer Dark Walnut Wooden Desk (drawers are interactive & openable!) */}
+      <div className="relative w-full z-0 select-none max-md:[mask-image:linear-gradient(to_bottom,black_54%,transparent_98%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,black_54%,transparent_98%)]">
         <img
           src={retroWoodenDeskImg}
           alt=""
+          aria-hidden="true"
           width={960}
           height={464}
           loading="lazy"
           decoding="async"
           draggable={false}
-          className="w-full h-auto block brightness-[0.84] contrast-[1.06] drop-shadow-[0_20px_38px_rgba(0,0,0,0.92)]"
+          className="pointer-events-none w-full h-auto block brightness-[0.84] contrast-[1.06] drop-shadow-[0_20px_38px_rgba(0,0,0,0.92)]"
         />
         {/* Subtle monitor glow bounce across the top wooden plane */}
         <div
-          className="absolute inset-x-[6%] top-[1%] h-[20%] opacity-35 mix-blend-screen transition-all duration-300"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[6%] top-[1%] h-[20%] opacity-35 mix-blend-screen transition-all duration-300"
           style={{
             background: secretMode
               ? "radial-gradient(ellipse 65% 85% at 48% 20%, rgba(255,42,60,0.28) 0%, transparent 72%)"
               : "radial-gradient(ellipse 65% 85% at 48% 20%, rgba(0,255,136,0.22) 0%, transparent 72%)",
           }}
         />
+
+        {/* LEFT INTERACTIVE DRAWER */}
+        <div
+          className="absolute z-10 overflow-visible"
+          style={{ left: "9.9%", top: "29.1%", width: "38.85%", height: "15.5%" }}
+        >
+          {/* Recessed hollow dark wooden drawer cavity + hidden floppy disk */}
+          <div
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-200 ${
+              openDrawers.left ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
+            style={{
+              background: "linear-gradient(180deg, #0b0604 0%, #160d08 55%, #22140c 100%)",
+              boxShadow: "inset 0 6px 12px rgba(0,0,0,0.95), inset 4px 0 6px rgba(0,0,0,0.7), inset -4px 0 6px rgba(0,0,0,0.7)",
+            }}
+          >
+            {/* Subtle wooden side rails */}
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-[#2a1a10]/80" />
+            <span aria-hidden="true" className="absolute inset-y-0 right-0 w-[5px] bg-[#2a1a10]/80" />
+
+            {/* Decorative tiny sketchbook/pencil peeking on the right side */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-[12%] bottom-[8%] w-[26%] h-[58%] rotate-[6deg] bg-[#d8d3c4] border border-black/40 shadow-sm"
+            >
+              <span className="absolute top-[22%] inset-x-1 h-[1.5px] bg-black/25" />
+              <span className="absolute top-[48%] inset-x-1 h-[1.5px] bg-black/20" />
+            </span>
+
+            {/* Clickable green 3.5" retro floppy disk inside tray */}
+            <button
+              type="button"
+              data-testid="drawer-item-floppy"
+              onClick={() => handleDrawerItemClick("floppy")}
+              aria-label={copy.floppyLabel}
+              title={copy.floppyLabel}
+              className="absolute left-[18%] bottom-[6%] w-[28%] h-[82%] flex items-center justify-center hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-transform cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00ff88]"
+            >
+              <svg viewBox="0 0 40 36" className="w-full h-full drop-shadow-[0_3px_6px_rgba(0,0,0,0.85)]" aria-hidden="true">
+                <path d="M2 2 H33 L38 7 V34 H2 Z" fill="#188855" stroke="#0c2619" strokeWidth="1.5" />
+                <rect x="10" y="2" width="18" height="11" fill="#c7d0d6" stroke="#222a30" strokeWidth="1" />
+                <rect x="13" y="4" width="5" height="7" fill="#16211c" />
+                <rect x="7" y="18" width="26" height="15" rx="1" fill="#e9ece5" />
+                <line x1="10" y1="23" x2="30" y2="23" stroke="#188855" strokeWidth="1.8" />
+                <line x1="10" y1="27" x2="25" y2="27" stroke="#505c55" strokeWidth="1.3" />
+                <rect x="33" y="29" width="3" height="3" fill="#0c2619" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Sliding photorealistic left walnut drawer front */}
+          <button
+            type="button"
+            data-testid="desk-drawer-left"
+            aria-expanded={openDrawers.left}
+            aria-label={openDrawers.left ? copy.closeLeftDrawer : copy.openLeftDrawer}
+            title={openDrawers.left ? copy.closeLeftDrawer : copy.openLeftDrawer}
+            onClick={() => toggleDrawer("left")}
+            className={`group absolute inset-0 w-full h-full p-0 border-0 bg-transparent transition-transform duration-300 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff88] ${
+              openDrawers.left
+                ? "translate-y-[82%] scale-x-[1.03] shadow-[0_14px_24px_rgba(0,0,0,0.92)] z-20"
+                : "translate-y-0 scale-x-100 hover:translate-y-[2px] z-10"
+            }`}
+          >
+            <img
+              src={deskDrawerLeftImg}
+              alt=""
+              width={373}
+              height={72}
+              draggable={false}
+              className="w-full h-full block object-fill brightness-[0.84] contrast-[1.06] group-hover:brightness-95 transition-[filter] duration-150"
+            />
+          </button>
+        </div>
+
+        {/* RIGHT INTERACTIVE DRAWER */}
+        <div
+          className="absolute z-10 overflow-visible"
+          style={{ left: "51.15%", top: "29.1%", width: "38.85%", height: "15.5%" }}
+        >
+          {/* Recessed hollow dark wooden drawer cavity + hidden cassette tape */}
+          <div
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-200 ${
+              openDrawers.right ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+            }`}
+            style={{
+              background: "linear-gradient(180deg, #0b0604 0%, #160d08 55%, #22140c 100%)",
+              boxShadow: "inset 0 6px 12px rgba(0,0,0,0.95), inset 4px 0 6px rgba(0,0,0,0.7), inset -4px 0 6px rgba(0,0,0,0.7)",
+            }}
+          >
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[5px] bg-[#2a1a10]/80" />
+            <span aria-hidden="true" className="absolute inset-y-0 right-0 w-[5px] bg-[#2a1a10]/80" />
+
+            {/* Tiny mysterious folded note peeking inside */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[12%] bottom-[12%] w-[18%] h-[60%] -rotate-[8deg] bg-[#cdc5b2] border border-black/40 flex items-center justify-center font-mono text-[6px] sm:text-[7px] font-black text-[#2a1515]"
+            >
+              ???
+            </span>
+
+            {/* Clickable glowing crimson retro cassette tape inside tray */}
+            <button
+              type="button"
+              data-testid="drawer-item-tape"
+              onClick={() => handleDrawerItemClick("tape")}
+              aria-label={copy.tapeLabel}
+              title={copy.tapeLabel}
+              className="absolute right-[18%] bottom-[10%] w-[36%] h-[78%] flex items-center justify-center hover:scale-110 hover:-translate-y-0.5 active:scale-95 transition-transform cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-[#ff2a3c]"
+            >
+              <svg
+                viewBox="0 0 56 34"
+                className={`w-full h-full ${
+                  secretMode
+                    ? "drop-shadow-[0_0_8px_rgba(255,42,60,0.9)]"
+                    : "drop-shadow-[0_0_5px_rgba(255,42,60,0.45)]"
+                }`}
+                aria-hidden="true"
+              >
+                <rect x="1.5" y="1.5" width="53" height="31" rx="3" fill="#1b1819" stroke="#ff2a3c" strokeWidth="1.2" />
+                <rect x="6" y="5" width="44" height="15" rx="1" fill="#f0d9dc" />
+                <rect x="6" y="5" width="44" height="4.5" fill="#d91f34" />
+                <rect x="13" y="11" width="30" height="7" rx="3" fill="#1c191a" />
+                <circle cx="19" cy="14.5" r="2.7" fill="#ff2a3c" />
+                <circle cx="37" cy="14.5" r="2.7" fill="#ff2a3c" />
+                <path d="M12 31 L16 24 H40 L44 31 Z" fill="#110e0f" stroke="#453a3c" strokeWidth="0.9" />
+              </svg>
+            </button>
+          </div>
+
+          {/* Sliding photorealistic right walnut drawer front */}
+          <button
+            type="button"
+            data-testid="desk-drawer-right"
+            aria-expanded={openDrawers.right}
+            aria-label={openDrawers.right ? copy.closeRightDrawer : copy.openRightDrawer}
+            title={openDrawers.right ? copy.closeRightDrawer : copy.openRightDrawer}
+            onClick={() => toggleDrawer("right")}
+            className={`group absolute inset-0 w-full h-full p-0 border-0 bg-transparent transition-transform duration-300 ease-out cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff88] ${
+              openDrawers.right
+                ? "translate-y-[82%] scale-x-[1.03] shadow-[0_14px_24px_rgba(0,0,0,0.92)] z-20"
+                : "translate-y-0 scale-x-100 hover:translate-y-[2px] z-10"
+            }`}
+          >
+            <img
+              src={deskDrawerRightImg}
+              alt=""
+              width={373}
+              height={72}
+              draggable={false}
+              className="w-full h-full block object-fill brightness-[0.84] contrast-[1.06] group-hover:brightness-95 transition-[filter] duration-150"
+            />
+          </button>
+        </div>
       </div>
 
       {/* Zoomed Post-it Modal (portaled to body so transforms never clip it) */}
