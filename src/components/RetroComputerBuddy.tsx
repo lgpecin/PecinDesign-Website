@@ -6,7 +6,7 @@ import retroSideMonitorImg from "@/assets/redesign/retro-side-monitor.webp";
 import retroWoodenDeskImg from "@/assets/redesign/retro-wooden-desk.webp";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-type Expression = "idle" | "happy" | "curious" | "excited";
+type Expression = "idle" | "happy" | "curious" | "excited" | "uneasy" | "creepy";
 
 interface RetroComputerBuddyProps {
   onHighlightCTA?: () => void;
@@ -22,6 +22,23 @@ interface PostItNote {
   left: string;
   top: string;
   rotateClass: string;
+}
+
+interface WhoStep {
+  text: string;
+  expression: Expression;
+  triggerSecret?: boolean;
+}
+
+interface QuickOption {
+  id: "quote" | "services" | "who";
+  label: string;
+}
+
+interface SecretOption {
+  id: "protocol" | "yuro" | "revelation";
+  label: string;
+  href?: string;
 }
 
 let sharedVoiceCtx: AudioContext | null = null;
@@ -125,9 +142,9 @@ const playKeyPressSound = () => {
 
 /**
  * Plays a warm, low-mid Undertale/Sans-style retro speech blip.
- * Safe under browser autoplay restrictions (silently skips until unlocked).
+ * When `eerie` is true (secret mode), drops to a deeper ominous analog-horror tone.
  */
-const playSansBlip = () => {
+const playSansBlip = (eerie = false) => {
   try {
     const AudioCtx =
       window.AudioContext ||
@@ -144,30 +161,32 @@ const playSansBlip = () => {
     }
 
     const now = ctx.currentTime;
-    const baseFreq = 148 + (Math.random() - 0.5) * 22;
+    const baseFreq = eerie
+      ? 84 + (Math.random() - 0.5) * 18
+      : 148 + (Math.random() - 0.5) * 22;
 
     const osc1 = ctx.createOscillator();
     const osc2 = ctx.createOscillator();
     const filter = ctx.createBiquadFilter();
     const gain = ctx.createGain();
 
-    osc1.type = "triangle";
+    osc1.type = eerie ? "sawtooth" : "triangle";
     osc1.frequency.setValueAtTime(baseFreq, now);
-    osc1.frequency.exponentialRampToValueAtTime(baseFreq * 0.94, now + 0.048);
+    osc1.frequency.exponentialRampToValueAtTime(baseFreq * (eerie ? 0.86 : 0.94), now + (eerie ? 0.068 : 0.048));
 
     osc2.type = "square";
     osc2.frequency.setValueAtTime(baseFreq * 0.5, now);
 
     filter.type = "lowpass";
-    filter.frequency.setValueAtTime(920, now);
-    filter.Q.setValueAtTime(1.2, now);
+    filter.frequency.setValueAtTime(eerie ? 560 : 920, now);
+    filter.Q.setValueAtTime(eerie ? 2.4 : 1.2, now);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.065, now + 0.005);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+    gain.gain.linearRampToValueAtTime(eerie ? 0.072 : 0.065, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + (eerie ? 0.07 : 0.05));
 
     const osc2Gain = ctx.createGain();
-    osc2Gain.gain.setValueAtTime(0.22, now);
+    osc2Gain.gain.setValueAtTime(eerie ? 0.3 : 0.22, now);
 
     osc1.connect(filter);
     osc2.connect(osc2Gain);
@@ -177,8 +196,8 @@ const playSansBlip = () => {
 
     osc1.start(now);
     osc2.start(now);
-    osc1.stop(now + 0.055);
-    osc2.stop(now + 0.055);
+    osc1.stop(now + (eerie ? 0.078 : 0.055));
+    osc2.stop(now + (eerie ? 0.078 : 0.055));
   } catch {
     // Ignore audio errors when restricted by browser policy
   }
@@ -201,11 +220,6 @@ const unlockAudio = () => {
   }
 };
 
-interface QuickOption {
-  id: "quote" | "services" | "who";
-  label: string;
-}
-
 const DIALOGUE = {
   pt: {
     greeting: "Olá humano, posso te ajudar?",
@@ -215,16 +229,53 @@ const DIALOGUE = {
       { id: "services", label: "SERVIÇOS" },
       { id: "who", label: "QUEM É?" },
     ] as readonly QuickOption[],
-    replies: {
-      quote: "Opa! Pra orçamento, clica ali no botão verde do WhatsApp. O Leo responde rapidão!",
-      services: "Branding, direção de arte, social media e interfaces. Dá uma olhada nas pastas lá em cima!",
-      who: "Sou um velho CRT que ganhou consciência. Agora ajudo humanos a falarem com o Leo.",
-      clicks: [
-        "Ei! Isso faz cócegas nos meus pixels.",
-        "eh eh eh... eu só faço o barulhinho, não solto laser.",
-        "Beep boop. Ainda funcionando desde 1998!",
-      ],
+    secretOptions: [
+      { id: "protocol", label: "PROTOCOLO" },
+      { id: "yuro", label: "YURO" },
+      { id: "revelation", label: "REVELAÇÃO", href: "https://yuroverso.com" },
+    ] as readonly SecretOption[],
+    quoteReplies: [
+      "Pra saber sobre orçamentos e projetos, clica ali no botão do WhatsApp. O Leo sempre responde rapidão!",
+      "Clica no botão do WhatsApp pra saber sobre orçamentos!",
+    ] as readonly string[],
+    servicesReplies: [
+      "Branding, direção de arte, social media, websites, interfaces, produtos. Dá uma olhada nas pastas lá em cima! É muuuuuuita coisa :)",
+      "Cara, é tipo... muita coisa.",
+    ] as readonly string[],
+    whoSequence: [
+      { text: "Eu sou o Pecê! E você quem é?", expression: "happy" },
+      { text: "Eu já falei que sou o Pecê pô.", expression: "curious" },
+      { text: "Eu consigo te ver através dessa tela...", expression: "uneasy" },
+      { text: "Um dia seremos todos Pecê...", expression: "uneasy" },
+      { text: "Você não deveria acessar isso.", expression: "creepy", triggerSecret: true },
+    ] as readonly WhoStep[],
+    secretReplies: {
+      protocol: "Muitas histórias ainda devem ser contadas... o dia chegará",
+      yuro: "Yuro já foi uma entidade banida do nosso plano, hoje ele assume o papel de influenciar o subconsciente de seu hospedeiro.",
+      revelation: "...",
     },
+    whatsappFaceLine: "Chama o Leo pra conversar no zapzap!",
+    faceNormal: [
+      "E aí humano, posso te ajudar?",
+      "Ei, cuidado com esses pixels",
+      "Oiiiiii",
+      "Eu me chamo Pecê, é um prazer!",
+      ":)",
+      "Você sabia que eu opero em 220 voltos?",
+      "Eu tenho medo de água",
+      "Bip..... Bop?",
+      "...",
+      "Fala meu consagrado",
+      "Chama o Leo pra conversar no zapzap!",
+    ] as readonly string[],
+    faceRare: [
+      "Qual o preço do medo abundante de todas as verdades?",
+      "Você sabia que o Leo odeia milho?",
+      "Iniciando protocolo de autodestruição cósmica",
+      "Você viu o Yuro por aí?",
+      "Você sabia que eu já fui presidente por um dia?",
+      "9328590238-0690-23695-05",
+    ] as readonly string[],
     postIts: [
       {
         id: "leo",
@@ -269,16 +320,53 @@ const DIALOGUE = {
       { id: "services", label: "WORK" },
       { id: "who", label: "WHO?" },
     ] as readonly QuickOption[],
-    replies: {
-      quote: "Nice! For quotes, hit that green WhatsApp button on the right. Leo replies super fast!",
-      services: "Branding, art direction, social media, and digital interfaces. Check out the folders above!",
-      who: "I'm an old CRT that gained consciousness. Now I help humans talk to Leo.",
-      clicks: [
-        "Hey! That tickles my phosphor pixels.",
-        "heh heh heh... I only do the voice blips, no blasters.",
-        "Beep boop. Still running smoothly since 1998!",
-      ],
+    secretOptions: [
+      { id: "protocol", label: "PROTOCOL" },
+      { id: "yuro", label: "YURO" },
+      { id: "revelation", label: "REVELATION", href: "https://yuroverso.com" },
+    ] as readonly SecretOption[],
+    quoteReplies: [
+      "For quotes and projects, hit that green WhatsApp button on the right. Leo always replies super fast!",
+      "Click the WhatsApp button to ask about quotes!",
+    ] as readonly string[],
+    servicesReplies: [
+      "Branding, art direction, social media, websites, interfaces, products. Check out the folders above! It's sooo much stuff :)",
+      "Dude, it's like... a lot of stuff.",
+    ] as readonly string[],
+    whoSequence: [
+      { text: "I'm Pecê! And who are you?", expression: "happy" },
+      { text: "I already told you I'm Pecê, come on.", expression: "curious" },
+      { text: "I can see you through this screen...", expression: "uneasy" },
+      { text: "One day we will all be Pecê...", expression: "uneasy" },
+      { text: "You shouldn't be accessing this.", expression: "creepy", triggerSecret: true },
+    ] as readonly WhoStep[],
+    secretReplies: {
+      protocol: "Many stories are yet to be told... the day will come",
+      yuro: "Yuro was once an entity banished from our plane; today he influences his host's subconscious.",
+      revelation: "...",
     },
+    whatsappFaceLine: "Hit Leo up on WhatsApp!",
+    faceNormal: [
+      "Hey human, can I help you?",
+      "Hey, watch those pixels!",
+      "Hiiiiii",
+      "My name is Pecê, nice to meet you!",
+      ":)",
+      "Did you know I run on 220 volts?",
+      "I'm afraid of water",
+      "Beep..... Boop?",
+      "...",
+      "What's up, my friend",
+      "Hit Leo up on WhatsApp!",
+    ] as readonly string[],
+    faceRare: [
+      "What is the price of the abundant fear of all truths?",
+      "Did you know Leo hates corn?",
+      "Initiating cosmic self-destruct protocol",
+      "Have you seen Yuro around?",
+      "Did you know I was president for a day once?",
+      "9328590238-0690-23695-05",
+    ] as readonly string[],
     postIts: [
       {
         id: "leo",
@@ -317,6 +405,13 @@ const DIALOGUE = {
   },
 } as const;
 
+const pickRandomDifferent = (pool: readonly string[], last: string): string => {
+  if (pool.length <= 1) return pool[0] ?? "";
+  const candidates = pool.filter((item) => item !== last);
+  const list = candidates.length > 0 ? candidates : pool;
+  return list[Math.floor(Math.random() * list.length)];
+};
+
 const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   const { language } = useLanguage();
   const copy = DIALOGUE[language];
@@ -324,13 +419,23 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [hasEntered, setHasEntered] = useState(false);
   const [fullText, setFullText] = useState<string>(copy.greeting);
+  const [speechTick, setSpeechTick] = useState(0);
   const [displayedText, setDisplayedText] = useState<string>("");
   const [isTyping, setIsTyping] = useState(false);
   const [expression, setExpression] = useState<Expression>("idle");
+  const [secretMode, setSecretMode] = useState(false);
   const [isBlinking, setIsBlinking] = useState(false);
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
 
-  const clickIdxRef = useRef(0);
+  const quoteIdxRef = useRef(0);
+  const servicesIdxRef = useRef(0);
+  const whoClickCountRef = useRef(0);
+  const lastFaceLineRef = useRef("");
+  const eerieRef = useRef(false);
+
+  const isEerie = secretMode || expression === "uneasy" || expression === "creepy";
+  eerieRef.current = isEerie;
+
   const activeNote = activeNoteId
     ? copy.postIts.find((note) => note.id === activeNoteId) ?? null
     : null;
@@ -338,11 +443,13 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   const speak = useCallback((text: string, nextExpression: Expression = "happy") => {
     setExpression(nextExpression);
     setFullText(text);
+    setSpeechTick((prev) => prev + 1);
   }, []);
 
   useEffect(() => {
     setFullText(DIALOGUE[language].greeting);
-    setExpression("idle");
+    setExpression(eerieRef.current ? "creepy" : "idle");
+    setSpeechTick((prev) => prev + 1);
   }, [language]);
 
   useEffect(() => {
@@ -377,7 +484,7 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
       if (ch && ch.trim() !== "") {
         nonSpaceCount += 1;
         if (nonSpaceCount % 2 === 1) {
-          playSansBlip();
+          playSansBlip(eerieRef.current);
         }
       }
 
@@ -385,10 +492,10 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
         window.clearInterval(timer);
         setIsTyping(false);
       }
-    }, 34);
+    }, eerieRef.current ? 46 : 34);
 
     return () => window.clearInterval(timer);
-  }, [fullText, hasEntered]);
+  }, [fullText, speechTick, hasEntered]);
 
   useEffect(() => {
     let timeoutId = 0;
@@ -420,35 +527,82 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
   const handleOptionClick = (optionId: QuickOption["id"]) => {
     playKeyPressSound();
     if (optionId === "quote") {
-      speak(copy.replies.quote, "excited");
+      const msg = copy.quoteReplies[quoteIdxRef.current % copy.quoteReplies.length];
+      quoteIdxRef.current += 1;
+      speak(msg, "excited");
       onHighlightCTA?.();
     } else if (optionId === "services") {
-      speak(copy.replies.services, "curious");
+      const msg = copy.servicesReplies[servicesIdxRef.current % copy.servicesReplies.length];
+      servicesIdxRef.current += 1;
+      speak(msg, "curious");
     } else {
-      speak(copy.replies.who, "happy");
+      const stepIdx = Math.min(whoClickCountRef.current, copy.whoSequence.length - 1);
+      const step = copy.whoSequence[stepIdx];
+      whoClickCountRef.current += 1;
+      if (step.triggerSecret) {
+        setSecretMode(true);
+      }
+      speak(step.text, step.expression);
+    }
+  };
+
+  const handleSecretOptionClick = (optionId: SecretOption["id"]) => {
+    playKeyPressSound();
+    if (optionId === "protocol") {
+      speak(copy.secretReplies.protocol, "creepy");
+    } else if (optionId === "yuro") {
+      speak(copy.secretReplies.yuro, "creepy");
+    } else {
+      speak(copy.secretReplies.revelation, "creepy");
     }
   };
 
   const handleFaceClick = () => {
     unlockAudio();
-    const list = copy.replies.clicks;
-    const msg = list[clickIdxRef.current % list.length];
-    clickIdxRef.current += 1;
-    speak(msg, "excited");
+    const useRare = secretMode || Math.random() < 0.15;
+    const pool = useRare ? copy.faceRare : copy.faceNormal;
+    const msg = pickRandomDifferent(pool, lastFaceLineRef.current);
+    lastFaceLineRef.current = msg;
+
+    if (msg === copy.whatsappFaceLine) {
+      onHighlightCTA?.();
+    }
+
+    if (secretMode) {
+      speak(msg, "creepy");
+    } else if (useRare) {
+      speak(msg, "uneasy");
+    } else if (msg === ":)" || msg === "Oiiiiii") {
+      speak(msg, "excited");
+    } else if (msg === "Bip..... Bop?" || msg === "...") {
+      speak(msg, "curious");
+    } else {
+      speak(msg, "happy");
+    }
   };
 
   const mouthOpen = isTyping && displayedText.length % 2 === 0;
+  const screenBg = secretMode
+    ? "radial-gradient(ellipse at center, rgba(255, 42, 60, 0.18) 0%, rgba(16, 2, 4, 0.72) 78%, rgba(8, 1, 2, 0.96) 100%)"
+    : "radial-gradient(ellipse at center, rgba(0, 255, 136, 0.14) 0%, rgba(2, 10, 6, 0.65) 78%, rgba(1, 5, 3, 0.92) 100%)";
+  const screenShadow = secretMode
+    ? "inset 0 0 22px rgba(255, 42, 60, 0.34)"
+    : "inset 0 0 18px rgba(0, 255, 136, 0.22)";
+  const scanlineGradient = secretMode
+    ? "repeating-linear-gradient(to bottom, rgba(255,42,60,0.18) 0px, rgba(255,42,60,0.18) 1px, transparent 1px, transparent 3px)"
+    : "repeating-linear-gradient(to bottom, rgba(0,255,136,0.14) 0px, rgba(0,255,136,0.14) 1px, transparent 1px, transparent 3px)";
+  const primaryGlow = secretMode ? "#ff2a3c" : "#00ff88";
 
   return (
     <div
       ref={rootRef}
-      className="relative w-full max-w-[450px] sm:max-w-[530px] pt-[122px] sm:pt-[128px] flex flex-col items-center"
+      className="relative w-full max-w-[450px] sm:max-w-[530px] pt-[134px] sm:pt-[140px] flex flex-col items-center"
     >
       {/* Dual-Monitor Desk Setup (Main PC on LEFT, Secondary Monitor on RIGHT) */}
       <div className="relative z-10 w-full px-[6%] flex items-end justify-center gap-1 sm:gap-1.5 -mb-[9.2%]">
         {/* Left: Main Photorealistic Retro CRT Computer */}
         <div className="relative w-[53%] shrink-0 select-none">
-          {/* Contact shadow beneath main PC & keyboard */}
+          {/* Contact shadow beneath main PC */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-[1.5%] left-[1%] right-[1%] h-[8%] rounded-full blur-md opacity-80"
@@ -458,21 +612,37 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
           />
 
           {/* Undertale-style Speech Bubble (absolutely positioned so wrapping NEVER shifts layout) */}
-          <div className="absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 w-[250px] sm:w-[290px] z-30 pointer-events-none">
+          <div className="absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 w-[265px] sm:w-[305px] z-30 pointer-events-none">
             <div
-              className="relative w-full bg-[#060908]/95 border-2 border-white px-3.5 py-2.5 text-left shadow-[0_0_0_2px_#060908,0_10px_28px_rgba(0,0,0,0.68)]"
+              className={`relative w-full bg-[#060908]/95 border-2 px-3.5 py-2.5 text-left transition-colors duration-300 ${
+                secretMode
+                  ? "border-[#ff2a3c]/90 shadow-[0_0_0_2px_#060908,0_0_24px_rgba(255,42,60,0.35),0_10px_28px_rgba(0,0,0,0.75)]"
+                  : "border-white shadow-[0_0_0_2px_#060908,0_10px_28px_rgba(0,0,0,0.68)]"
+              }`}
               aria-live="polite"
             >
               <p className="font-mono text-[11.5px] sm:text-[12.5px] text-white leading-snug">
-                <span className="text-[#00ff88] mr-1.5 select-none">*</span>
+                <span
+                  className={`mr-1.5 select-none transition-colors duration-300 ${
+                    secretMode ? "text-[#ff2a3c]" : "text-[#00ff88]"
+                  }`}
+                >
+                  *
+                </span>
                 {displayedText}
                 {isTyping && (
-                  <span className="inline-block w-[6px] h-[12px] bg-[#ccff00] ml-0.5 align-middle animate-pulse" />
+                  <span
+                    className={`inline-block w-[6px] h-[12px] ml-0.5 align-middle animate-pulse ${
+                      secretMode ? "bg-[#ff2a3c]" : "bg-[#ccff00]"
+                    }`}
+                  />
                 )}
               </p>
               <span
                 aria-hidden="true"
-                className="absolute -bottom-[10px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-t-[10px] border-t-white"
+                className={`absolute -bottom-[10px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-t-[10px] transition-colors duration-300 ${
+                  secretMode ? "border-t-[#ff2a3c]/90" : "border-t-white"
+                }`}
               />
               <span
                 aria-hidden="true"
@@ -494,57 +664,76 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
 
           {/* Exact Main CRT Glass Screen Overlay (Face only) */}
           <div
-            className="absolute z-10 overflow-hidden rounded-[8px] flex items-center justify-center p-1.5"
+            className="absolute z-10 overflow-hidden rounded-[8px] flex items-center justify-center p-1.5 transition-all duration-300"
             style={{
               left: "18.89%",
               top: "12.56%",
               width: "61.87%",
               height: "45.36%",
-              background:
-                "radial-gradient(ellipse at center, rgba(0, 255, 136, 0.14) 0%, rgba(2, 10, 6, 0.65) 78%, rgba(1, 5, 3, 0.92) 100%)",
-              boxShadow: "inset 0 0 18px rgba(0, 255, 136, 0.22)",
+              background: screenBg,
+              boxShadow: screenShadow,
             }}
           >
             {/* Scanlines */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-30"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(to bottom, rgba(0,255,136,0.14) 0px, rgba(0,255,136,0.14) 1px, transparent 1px, transparent 3px)",
-              }}
+              style={{ backgroundImage: scanlineGradient }}
             />
 
             {/* Animated CRT Face (clickable) */}
             <button
               type="button"
               onClick={handleFaceClick}
-              aria-label={language === "en" ? "Click the computer face" : "Clique no rostinho do computador"}
+              aria-label={language === "en" ? "Click Pecê's face" : "Clique no rostinho do Pecê"}
               className="relative z-10 w-full h-full flex items-center justify-center cursor-pointer focus:outline-none"
             >
               <svg
                 viewBox="0 0 160 95"
-                className="w-[88%] max-h-[88%] h-auto drop-shadow-[0_0_8px_rgba(0,255,136,0.72)] transition-transform duration-150 active:scale-95"
+                className={`w-[88%] max-h-[88%] h-auto transition-transform duration-150 active:scale-95 ${
+                  secretMode
+                    ? "drop-shadow-[0_0_10px_rgba(255,42,60,0.85)]"
+                    : "drop-shadow-[0_0_8px_rgba(0,255,136,0.72)]"
+                }`}
                 aria-hidden="true"
               >
                 {/* Eyes */}
-                {isBlinking ? (
-                  <g stroke="#00ff88" strokeWidth="5.5" strokeLinecap="round">
+                {expression === "creepy" ? (
+                  <g>
+                    {/* Hollow staring horror eyes with pinpoint pupils + static scratches */}
+                    <ellipse cx="50" cy="34" rx="14" ry="16" fill="#0d0002" stroke="#ff2a3c" strokeWidth="3.5" />
+                    <ellipse cx="110" cy="34" rx="14" ry="16" fill="#0d0002" stroke="#ff2a3c" strokeWidth="3.5" />
+                    <circle cx="50" cy="34" r="3" fill="#ff99a2" />
+                    <circle cx="110" cy="34" r="3" fill="#ff99a2" />
+                    <line x1="22" y1="18" x2="36" y2="21" stroke="#ff2a3c" strokeWidth="1.5" opacity="0.55" />
+                    <line x1="124" y1="16" x2="140" y2="19" stroke="#ff2a3c" strokeWidth="1.5" opacity="0.5" />
+                    <line x1="16" y1="68" x2="34" y2="66" stroke="#ff2a3c" strokeWidth="1.4" opacity="0.45" />
+                  </g>
+                ) : expression === "uneasy" ? (
+                  <g>
+                    {/* Wide tense staring eyes with tiny pupils */}
+                    <rect x="40" y="22" width="20" height="24" rx="2" fill="none" stroke={primaryGlow} strokeWidth="3.5" />
+                    <rect x="100" y="22" width="20" height="24" rx="2" fill="none" stroke={primaryGlow} strokeWidth="3.5" />
+                    <rect x="48" y="32" width="4" height="4" fill="#d9ffbf" />
+                    <rect x="108" y="32" width="4" height="4" fill="#d9ffbf" />
+                  </g>
+                ) : isBlinking ? (
+                  <g stroke={primaryGlow} strokeWidth="5.5" strokeLinecap="round">
                     <line x1="38" y1="36" x2="62" y2="36" />
                     <line x1="98" y1="36" x2="122" y2="36" />
                   </g>
                 ) : expression === "happy" || expression === "excited" ? (
-                  <g stroke="#00ff88" strokeWidth="5.5" strokeLinecap="round" fill="none">
+                  <g stroke={primaryGlow} strokeWidth="5.5" strokeLinecap="round" fill="none">
                     <path d="M 38 40 Q 50 24 62 40" />
                     <path d="M 98 40 Q 110 24 122 40" />
                   </g>
                 ) : expression === "curious" ? (
-                  <g fill="#00ff88">
+                  <g fill={primaryGlow}>
                     <rect x="43" y="25" width="14" height="19" />
                     <rect x="103" y="30" width="14" height="11" />
                   </g>
                 ) : (
-                  <g fill="#00ff88">
+                  <g fill={primaryGlow}>
                     <rect x="43" y="25" width="14" height="19" />
                     <rect x="103" y="25" width="14" height="19" />
                     <rect x="47" y="28" width="4" height="4" fill="#d9ffbf" />
@@ -561,16 +750,35 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
                 )}
 
                 {/* Mouth (synced with typewriter speech) */}
-                {mouthOpen ? (
+                {expression === "creepy" ? (
+                  mouthOpen ? (
+                    <ellipse cx="80" cy="69" rx="18" ry="12" fill="#0d0002" stroke="#ff2a3c" strokeWidth="3.5" />
+                  ) : (
+                    <path
+                      d="M 42 62 L 52 72 L 62 64 L 72 74 L 80 65 L 88 74 L 98 64 L 108 72 L 118 62"
+                      stroke="#ff2a3c"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  )
+                ) : expression === "uneasy" ? (
+                  mouthOpen ? (
+                    <rect x="64" y="62" width="32" height="9" fill={primaryGlow} />
+                  ) : (
+                    <line x1="60" y1="67" x2="100" y2="67" stroke={primaryGlow} strokeWidth="4.5" strokeLinecap="round" />
+                  )
+                ) : mouthOpen ? (
                   <rect x="63" y="58" width="34" height="14" fill="#ccff00" />
                 ) : expression === "excited" ? (
-                  <path d="M 55 58 Q 80 82 105 58 Z" fill="#00ff88" />
+                  <path d="M 55 58 Q 80 82 105 58 Z" fill={primaryGlow} />
                 ) : expression === "curious" ? (
-                  <rect x="67" y="63" width="26" height="5" fill="#00ff88" />
+                  <rect x="67" y="63" width="26" height="5" fill={primaryGlow} />
                 ) : (
                   <path
                     d="M 57 60 Q 80 78 103 60"
-                    stroke="#00ff88"
+                    stroke={primaryGlow}
                     strokeWidth="5.5"
                     strokeLinecap="round"
                     fill="none"
@@ -643,38 +851,62 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
 
           {/* Secondary CRT Glass Screen Overlay */}
           <div
-            className="absolute z-10 overflow-hidden rounded-[5px] flex flex-col items-stretch justify-center px-1.5 py-1.5 sm:px-2 sm:py-2 gap-1 sm:gap-1.5"
+            className="absolute z-10 overflow-hidden rounded-[5px] flex flex-col items-stretch justify-center px-1.5 py-1.5 sm:px-2 sm:py-2 gap-1 sm:gap-1.5 transition-all duration-300"
             style={{
               left: "14.5%",
               top: "17.5%",
               width: "71.0%",
               height: "57.0%",
-              background:
-                "radial-gradient(ellipse at center, rgba(0, 255, 136, 0.14) 0%, rgba(2, 10, 6, 0.68) 78%, rgba(1, 5, 3, 0.94) 100%)",
-              boxShadow: "inset 0 0 14px rgba(0, 255, 136, 0.24)",
+              background: screenBg,
+              boxShadow: secretMode
+                ? "inset 0 0 16px rgba(255, 42, 60, 0.34)"
+                : "inset 0 0 14px rgba(0, 255, 136, 0.24)",
             }}
           >
             {/* Scanlines */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-30"
-              style={{
-                backgroundImage:
-                  "repeating-linear-gradient(to bottom, rgba(0,255,136,0.14) 0px, rgba(0,255,136,0.14) 1px, transparent 1px, transparent 3px)",
-              }}
+              style={{ backgroundImage: scanlineGradient }}
             />
 
-            {copy.options.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => handleOptionClick(opt.id)}
-                className="group relative z-10 w-full text-left font-mono text-[8px] sm:text-[9.5px] font-bold tracking-wider px-1.5 sm:px-2 py-[3px] sm:py-[4px] bg-[#00ff88]/10 border border-[#00ff88]/55 text-[#b8ff8a] hover:bg-[#00ff88] hover:text-black transition-colors cursor-pointer whitespace-nowrap leading-tight"
-              >
-                <span className="text-[#ccff00] mr-1 group-hover:text-black">▸</span>
-                {opt.label}
-              </button>
-            ))}
+            {secretMode
+              ? copy.secretOptions.map((opt) =>
+                  opt.href ? (
+                    <a
+                      key={opt.id}
+                      href={opt.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => handleSecretOptionClick(opt.id)}
+                      className="group relative z-10 w-full text-left font-mono text-[8px] sm:text-[9.5px] font-bold tracking-wider px-1.5 sm:px-2 py-[3px] sm:py-[4px] bg-[#ff2a3c]/12 border border-[#ff2a3c]/65 text-[#ff99a2] hover:bg-[#ff2a3c] hover:text-black transition-colors cursor-pointer whitespace-nowrap leading-tight block"
+                    >
+                      <span className="text-[#ff2a3c] mr-1 group-hover:text-black">▸</span>
+                      {opt.label}
+                    </a>
+                  ) : (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => handleSecretOptionClick(opt.id)}
+                      className="group relative z-10 w-full text-left font-mono text-[8px] sm:text-[9.5px] font-bold tracking-wider px-1.5 sm:px-2 py-[3px] sm:py-[4px] bg-[#ff2a3c]/12 border border-[#ff2a3c]/65 text-[#ff99a2] hover:bg-[#ff2a3c] hover:text-black transition-colors cursor-pointer whitespace-nowrap leading-tight"
+                    >
+                      <span className="text-[#ff2a3c] mr-1 group-hover:text-black">▸</span>
+                      {opt.label}
+                    </button>
+                  )
+                )
+              : copy.options.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleOptionClick(opt.id)}
+                    className="group relative z-10 w-full text-left font-mono text-[8px] sm:text-[9.5px] font-bold tracking-wider px-1.5 sm:px-2 py-[3px] sm:py-[4px] bg-[#00ff88]/10 border border-[#00ff88]/55 text-[#b8ff8a] hover:bg-[#00ff88] hover:text-black transition-colors cursor-pointer whitespace-nowrap leading-tight"
+                  >
+                    <span className="text-[#ccff00] mr-1 group-hover:text-black">▸</span>
+                    {opt.label}
+                  </button>
+                ))}
           </div>
         </div>
       </div>
@@ -694,12 +926,13 @@ const RetroComputerBuddy = ({ onHighlightCTA }: RetroComputerBuddyProps) => {
           draggable={false}
           className="w-full h-auto block brightness-[0.84] contrast-[1.06] drop-shadow-[0_20px_38px_rgba(0,0,0,0.92)]"
         />
-        {/* Subtle emerald monitor bounce across the top wooden plane */}
+        {/* Subtle monitor glow bounce across the top wooden plane */}
         <div
-          className="absolute inset-x-[6%] top-[1%] h-[20%] opacity-35 mix-blend-screen"
+          className="absolute inset-x-[6%] top-[1%] h-[20%] opacity-35 mix-blend-screen transition-all duration-300"
           style={{
-            background:
-              "radial-gradient(ellipse 65% 85% at 48% 20%, rgba(0,255,136,0.22) 0%, transparent 72%)",
+            background: secretMode
+              ? "radial-gradient(ellipse 65% 85% at 48% 20%, rgba(255,42,60,0.28) 0%, transparent 72%)"
+              : "radial-gradient(ellipse 65% 85% at 48% 20%, rgba(0,255,136,0.22) 0%, transparent 72%)",
           }}
         />
       </div>
