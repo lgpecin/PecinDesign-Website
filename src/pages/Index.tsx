@@ -21,6 +21,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import vectorFlower from "@/assets/redesign/Vector.svg";
 import vectorAsterisk from "@/assets/redesign/Vector-1.svg";
 import sketchGridBg from "@/assets/redesign/sketch-grid-bg.svg";
+import contactMetalDivider from "@/assets/redesign/contact-metal-divider.webp";
 
 import Contact from "@/components/Contact";
 
@@ -276,6 +277,18 @@ const Index = () => {
       
       <main>
         <Hero />
+
+        {/* Realistic Riveted Industrial Metal Divider between Hero carousel and Portfolio */}
+        <div
+          aria-hidden="true"
+          className="relative z-20 w-full h-[38px] sm:h-[46px] md:h-[54px] pointer-events-none select-none bg-[#0a0c0e] shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+          style={{
+            backgroundImage: `url(${contactMetalDivider})`,
+            backgroundRepeat: "repeat-x",
+            backgroundSize: "auto 100%",
+            backgroundPosition: "center top",
+          }}
+        />
 
         {/* Portfolio Section */}
         <section
