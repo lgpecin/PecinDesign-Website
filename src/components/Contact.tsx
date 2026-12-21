@@ -54,11 +54,11 @@ const Contact = () => {
         />
       </div>
 
-      {/* Realistic studio cables threading directly out of the centered divider slots (desktop) */}
+      {/* Realistic studio cables looping seamlessly from slot to slot across wide/ultrawide viewports */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1200 220"
-        className="hidden md:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[220px] z-[18]"
+        viewBox="0 0 3200 240"
+        className="hidden md:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[3200px] h-[240px] z-[18]"
       >
         <defs>
           <filter id="slot-cable-shadow" x="-15%" y="-15%" width="130%" height="130%">
@@ -66,36 +66,54 @@ const Contact = () => {
           </filter>
         </defs>
 
-        {/* Left slot cables (exiting hollow pill slots at x=85, x=155, x=222, y=35) */}
+        {/* Left slot-to-slot hanging catenary loops (exact hollow slot centers anchored to center x=1600) */}
         <g filter="url(#slot-cable-shadow)" fill="none" strokeLinecap="round">
-          {/* Thick gunmetal cable curving from slot x=155 toward left edge */}
-          <path d="M 155 34 C 152 82, 118 122, -30 140" stroke="#080c0b" strokeWidth="13" />
-          <path d="M 155 34 C 152 82, 118 122, -30 140" stroke="#1f2a26" strokeWidth="8.5" />
-          <path d="M 153 34 C 150 80, 116 120, -30 138" stroke="#4d6d60" strokeWidth="1.6" opacity="0.65" />
+          {/* Thick gunmetal loop: -445px -> -719px */}
+          <path d="M 1155 34 C 1140 132, 896 132, 881 34" stroke="#080c0b" strokeWidth="13" />
+          <path d="M 1155 34 C 1140 132, 896 132, 881 34" stroke="#1f2a26" strokeWidth="8.5" />
+          <path d="M 1153 34 C 1138 130, 898 130, 883 34" stroke="#4d6d60" strokeWidth="1.6" opacity="0.65" />
 
-          {/* Secondary cable with subtle emerald sheen exiting slot x=222 */}
-          <path d="M 222 36 C 218 96, 152 146, -30 182" stroke="#070a09" strokeWidth="9" />
-          <path d="M 222 36 C 218 96, 152 146, -30 182" stroke="#00ff88" strokeOpacity="0.34" strokeWidth="1.6" />
+          {/* Secondary emerald-sheen loop: -378px -> -789px */}
+          <path d="M 1222 36 C 1196 172, 837 172, 811 36" stroke="#070a09" strokeWidth="9" />
+          <path d="M 1222 36 C 1196 172, 837 172, 811 36" stroke="#00ff88" strokeOpacity="0.34" strokeWidth="1.6" />
 
-          {/* Tight loop cable bridging from far-left slot x=85 */}
-          <path d="M 85 35 C 82 70, 48 92, -30 100" stroke="#090d0c" strokeWidth="10" />
-          <path d="M 85 35 C 82 70, 48 92, -30 100" stroke="#24302c" strokeWidth="6" />
+          {/* Medium inner loop: -515px -> -652px */}
+          <path d="M 1085 35 C 1072 102, 961 102, 948 35" stroke="#090d0c" strokeWidth="10" />
+          <path d="M 1085 35 C 1072 102, 961 102, 948 35" stroke="#24302c" strokeWidth="6" />
+
+          {/* Outer wide-screen loop: -856px -> -1131px */}
+          <path d="M 744 34 C 724 128, 489 128, 469 34" stroke="#080c0b" strokeWidth="12" />
+          <path d="M 744 34 C 724 128, 489 128, 469 34" stroke="#1d2824" strokeWidth="7.5" />
+          <path d="M 742 34 C 722 126, 491 126, 471 34" stroke="#476659" strokeWidth="1.5" opacity="0.55" />
+
+          {/* Outer emerald-sheen wide-screen loop: -926px -> -1268px */}
+          <path d="M 674 36 C 640 156, 366 156, 332 36" stroke="#070a09" strokeWidth="8.5" />
+          <path d="M 674 36 C 640 156, 366 156, 332 36" stroke="#00ff88" strokeOpacity="0.28" strokeWidth="1.5" />
         </g>
 
-        {/* Right slot cables (exiting hollow pill slots at x=978, x=1046, x=1116, y=35) */}
+        {/* Right slot-to-slot hanging catenary loops (mirror symmetry around x=1600) */}
         <g filter="url(#slot-cable-shadow)" fill="none" strokeLinecap="round">
-          {/* Thick rubber cable curving from slot x=1046 toward right edge */}
-          <path d="M 1046 34 C 1048 86, 1084 128, 1230 148" stroke="#080c0b" strokeWidth="13" />
-          <path d="M 1046 34 C 1048 86, 1084 128, 1230 148" stroke="#1e2925" strokeWidth="8.5" />
-          <path d="M 1048 34 C 1050 84, 1086 126, 1230 146" stroke="#4d6d60" strokeWidth="1.6" opacity="0.62" />
+          {/* Thick gunmetal loop: +446px -> +720px */}
+          <path d="M 2046 34 C 2060 132, 2305 132, 2320 34" stroke="#080c0b" strokeWidth="13" />
+          <path d="M 2046 34 C 2060 132, 2305 132, 2320 34" stroke="#1e2925" strokeWidth="8.5" />
+          <path d="M 2048 34 C 2062 130, 2303 130, 2318 34" stroke="#4d6d60" strokeWidth="1.6" opacity="0.62" />
 
-          {/* Emerald-accent cable exiting slot x=978 */}
-          <path d="M 978 36 C 984 94, 1056 144, 1230 176" stroke="#070a09" strokeWidth="8.5" />
-          <path d="M 978 36 C 984 94, 1056 144, 1230 176" stroke="#00ff88" strokeOpacity="0.32" strokeWidth="1.5" />
+          {/* Secondary emerald-sheen loop: +378px -> +790px */}
+          <path d="M 1978 36 C 2004 172, 2364 172, 2390 36" stroke="#070a09" strokeWidth="8.5" />
+          <path d="M 1978 36 C 2004 172, 2364 172, 2390 36" stroke="#00ff88" strokeOpacity="0.32" strokeWidth="1.5" />
 
-          {/* Short outer corner cable exiting slot x=1116 */}
-          <path d="M 1116 35 C 1120 68, 1152 88, 1230 96" stroke="#090d0c" strokeWidth="9.5" />
-          <path d="M 1116 35 C 1120 68, 1152 88, 1230 96" stroke="#222e2a" strokeWidth="5.5" />
+          {/* Medium inner loop: +516px -> +653px */}
+          <path d="M 2116 35 C 2129 102, 2240 102, 2253 35" stroke="#090d0c" strokeWidth="9.5" />
+          <path d="M 2116 35 C 2129 102, 2240 102, 2253 35" stroke="#222e2a" strokeWidth="5.5" />
+
+          {/* Outer wide-screen loop: +857px -> +1132px */}
+          <path d="M 2457 34 C 2477 128, 2712 128, 2732 34" stroke="#080c0b" strokeWidth="12" />
+          <path d="M 2457 34 C 2477 128, 2712 128, 2732 34" stroke="#1d2824" strokeWidth="7.5" />
+          <path d="M 2459 34 C 2479 126, 2710 126, 2730 34" stroke="#476659" strokeWidth="1.5" opacity="0.55" />
+
+          {/* Outer emerald-sheen wide-screen loop: +927px -> +1269px */}
+          <path d="M 2527 36 C 2561 156, 2835 156, 2869 36" stroke="#070a09" strokeWidth="8.5" />
+          <path d="M 2527 36 C 2561 156, 2835 156, 2869 36" stroke="#00ff88" strokeOpacity="0.28" strokeWidth="1.5" />
         </g>
       </svg>
       {/* Dark cluttered analog room background */}
