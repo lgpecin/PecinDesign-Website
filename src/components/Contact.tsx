@@ -218,7 +218,9 @@ const Contact = () => {
 
               {/* Subtitle */}
               <p className="text-neutral-200/90 text-sm sm:text-base md:text-lg mb-8 sm:mb-9 font-normal max-w-md drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] leading-relaxed">
-                <span className="block">{t("contact.subtitle_line1")}</span>
+                <span className="block font-semibold text-[#00ff88] drop-shadow-[0_0_12px_rgba(0,255,136,0.6)]">
+                  {t("contact.subtitle_line1")}
+                </span>
                 <span className="block">{t("contact.subtitle_line2")}</span>
               </p>
 

@@ -36,28 +36,32 @@ const ProjectCard = ({
       aria-label={`${title} - ${category}`}
       className="group relative cursor-pointer select-none pt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff88] focus-visible:ring-offset-4 [perspective:900px]"
     >
-      {/* Top-left Folder Tab */}
-      <div
-        className="w-[46%] h-5 sm:h-6 bg-[#1c2220] border-t border-l border-r border-black/20 pl-2.5 flex items-center"
-        style={{ clipPath: "polygon(0 0, 82% 0, 100% 100%, 0 100%)" }}
-      >
-        <span
-          className={`w-5 sm:w-6 h-[3px] transition-colors duration-300 ${
-            isOpening ? "bg-[#ccff00]" : "bg-[#00ff88] group-hover:bg-[#ccff00]"
-          }`}
-        />
-      </div>
-
-      {/* Folder Body */}
-      <div className="relative w-full aspect-[4/3]">
-        {/* Back Plate */}
+      {/* Transform wrapper: enlarges, slightly rotates, and emits luminous glow on hover */}
+      <div className="transition-all duration-300 ease-out will-change-transform group-hover:scale-[1.06] group-hover:-rotate-[2.5deg] group-hover:drop-shadow-[0_18px_30px_rgba(0,255,136,0.36)]">
+        {/* Top-left Folder Tab */}
         <div
-          className={`absolute inset-0 bg-[#171c1a] border border-black/25 transition-shadow duration-300 ${
-            isOpening
-              ? "shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
-              : "shadow-[0_10px_24px_rgba(0,0,0,0.14)] group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.22)]"
-          }`}
-        />
+          className="w-[46%] h-5 sm:h-6 bg-[#1c2220] border-t border-l border-r border-black/20 pl-2.5 flex items-center transition-colors duration-300 group-hover:border-[#00ff88]/50"
+          style={{ clipPath: "polygon(0 0, 82% 0, 100% 100%, 0 100%)" }}
+        >
+          <span
+            className={`w-5 sm:w-6 h-[3px] transition-all duration-300 ${
+              isOpening
+                ? "bg-[#ccff00] shadow-[0_0_12px_#ccff00]"
+                : "bg-[#00ff88] group-hover:bg-[#ccff00] group-hover:shadow-[0_0_12px_#ccff00]"
+            }`}
+          />
+        </div>
+
+        {/* Folder Body */}
+        <div className="relative w-full aspect-[4/3]">
+          {/* Back Plate */}
+          <div
+            className={`absolute inset-0 bg-[#171c1a] border transition-all duration-300 ${
+              isOpening
+                ? "border-[#00ff88]/70 brightness-110 shadow-[0_18px_36px_rgba(0,0,0,0.28)]"
+                : "border-black/25 shadow-[0_10px_24px_rgba(0,0,0,0.14)] group-hover:border-[#00ff88]/70 group-hover:brightness-110 group-hover:shadow-[0_16px_32px_rgba(0,0,0,0.22)]"
+            }`}
+          />
 
         {/* Secondary Paper Sheet (depth accent behind thumbnail) */}
         <div
@@ -103,8 +107,8 @@ const ProjectCard = ({
         <div
           className={`absolute inset-x-0 bottom-0 h-[46%] bg-[#0e1110] border-t-2 px-3 sm:px-3.5 py-2 sm:py-2.5 flex flex-col justify-end transition-all duration-300 ease-out origin-bottom shadow-[0_-6px_18px_rgba(0,0,0,0.35)] ${
             isOpening
-              ? "border-[#ccff00] [transform:rotateX(-34deg)]"
-              : "border-[#00ff88]/50 group-hover:border-[#ccff00] group-hover:[transform:rotateX(-16deg)]"
+              ? "border-[#ccff00] bg-[#131917] shadow-[0_-6px_24px_rgba(0,255,136,0.32)] [transform:rotateX(-34deg)]"
+              : "border-[#00ff88]/50 group-hover:border-[#ccff00] group-hover:bg-[#131917] group-hover:shadow-[0_-6px_24px_rgba(0,255,136,0.32)] group-hover:[transform:rotateX(-16deg)]"
           }`}
         >
           <span className="text-[9px] sm:text-[10px] font-bold text-[#00ff88] tracking-wider uppercase block leading-tight mb-0.5 truncate">
@@ -113,6 +117,7 @@ const ProjectCard = ({
           <h3 className="text-[11px] sm:text-xs md:text-sm font-bold text-white leading-snug line-clamp-1">
             {title}
           </h3>
+        </div>
         </div>
       </div>
     </div>
