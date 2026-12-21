@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Instagram, Linkedin } from "lucide-react";
 import contactStripes from "@/assets/redesign/contact-stripes.svg";
 import contactRoomBg from "@/assets/redesign/contact-room-bg.webp";
+import contactMetalDivider from "@/assets/redesign/contact-metal-divider.webp";
 import BehanceIcon from "@/components/icons/BehanceIcon";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import RetroComputerBuddy from "@/components/RetroComputerBuddy";
@@ -29,7 +30,74 @@ const Contact = () => {
   }, []);
 
   return (
-    <section id="contact" className="relative pt-14 sm:pt-20 md:pt-24 pb-16 sm:pb-20 md:pb-0 overflow-hidden bg-[#060908]">
+    <section
+      id="contact"
+      className="relative pt-24 sm:pt-28 md:pt-40 lg:pt-44 pb-16 sm:pb-20 md:pb-0 md:min-h-[820px] lg:min-h-[860px] flex flex-col justify-end overflow-hidden bg-[#060908]"
+    >
+      {/* Realistic Riveted Industrial Metal Divider flush along top border */}
+      <div
+        aria-hidden="true"
+        className="absolute top-0 inset-x-0 z-[15] h-[40px] sm:h-[48px] md:h-[56px] pointer-events-none select-none shadow-[0_14px_30px_rgba(0,0,0,0.88)]"
+        style={{
+          backgroundImage: `url(${contactMetalDivider})`,
+          backgroundRepeat: "repeat-x",
+          backgroundSize: "auto 100%",
+          backgroundPosition: "center top",
+        }}
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(4,7,6,0.48) 0%, transparent 10%, transparent 90%, rgba(4,7,6,0.48) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Realistic studio cables threading directly out of the centered divider slots (desktop) */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1200 220"
+        className="hidden md:block pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[220px] z-[18]"
+      >
+        <defs>
+          <filter id="slot-cable-shadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="6" stdDeviation="5" floodColor="#000000" floodOpacity="0.82" />
+          </filter>
+        </defs>
+
+        {/* Left slot cables (exiting hollow pill slots at x=85, x=155, x=222, y=35) */}
+        <g filter="url(#slot-cable-shadow)" fill="none" strokeLinecap="round">
+          {/* Thick gunmetal cable curving from slot x=155 toward left edge */}
+          <path d="M 155 34 C 152 82, 118 122, -30 140" stroke="#080c0b" strokeWidth="13" />
+          <path d="M 155 34 C 152 82, 118 122, -30 140" stroke="#1f2a26" strokeWidth="8.5" />
+          <path d="M 153 34 C 150 80, 116 120, -30 138" stroke="#4d6d60" strokeWidth="1.6" opacity="0.65" />
+
+          {/* Secondary cable with subtle emerald sheen exiting slot x=222 */}
+          <path d="M 222 36 C 218 96, 152 146, -30 182" stroke="#070a09" strokeWidth="9" />
+          <path d="M 222 36 C 218 96, 152 146, -30 182" stroke="#00ff88" strokeOpacity="0.34" strokeWidth="1.6" />
+
+          {/* Tight loop cable bridging from far-left slot x=85 */}
+          <path d="M 85 35 C 82 70, 48 92, -30 100" stroke="#090d0c" strokeWidth="10" />
+          <path d="M 85 35 C 82 70, 48 92, -30 100" stroke="#24302c" strokeWidth="6" />
+        </g>
+
+        {/* Right slot cables (exiting hollow pill slots at x=978, x=1046, x=1116, y=35) */}
+        <g filter="url(#slot-cable-shadow)" fill="none" strokeLinecap="round">
+          {/* Thick rubber cable curving from slot x=1046 toward right edge */}
+          <path d="M 1046 34 C 1048 86, 1084 128, 1230 148" stroke="#080c0b" strokeWidth="13" />
+          <path d="M 1046 34 C 1048 86, 1084 128, 1230 148" stroke="#1e2925" strokeWidth="8.5" />
+          <path d="M 1048 34 C 1050 84, 1086 126, 1230 146" stroke="#4d6d60" strokeWidth="1.6" opacity="0.62" />
+
+          {/* Emerald-accent cable exiting slot x=978 */}
+          <path d="M 978 36 C 984 94, 1056 144, 1230 176" stroke="#070a09" strokeWidth="8.5" />
+          <path d="M 978 36 C 984 94, 1056 144, 1230 176" stroke="#00ff88" strokeOpacity="0.32" strokeWidth="1.5" />
+
+          {/* Short outer corner cable exiting slot x=1116 */}
+          <path d="M 1116 35 C 1120 68, 1152 88, 1230 96" stroke="#090d0c" strokeWidth="9.5" />
+          <path d="M 1116 35 C 1120 68, 1152 88, 1230 96" stroke="#222e2a" strokeWidth="5.5" />
+        </g>
+      </svg>
       {/* Dark cluttered analog room background */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <img
@@ -93,16 +161,6 @@ const Contact = () => {
           </filter>
         </defs>
 
-        {/* Top-left cables */}
-        <g filter="url(#cable-shadow)" fill="none" strokeLinecap="round">
-          <path d="M -20 96 C 75 110, 128 56, 178 -18" stroke="#0c1110" strokeWidth="14" />
-          <path d="M -20 96 C 75 110, 128 56, 178 -18" stroke="#1e2925" strokeWidth="9" />
-          <path d="M -20 94 C 75 108, 128 54, 178 -20" stroke="#3a594c" strokeWidth="1.6" opacity="0.65" />
-
-          <path d="M -20 146 C 95 162, 165 88, 224 -18" stroke="#090d0c" strokeWidth="8" />
-          <path d="M -20 146 C 95 162, 165 88, 224 -18" stroke="#00ff88" strokeOpacity="0.28" strokeWidth="1.5" />
-        </g>
-
         {/* Bottom-left cables */}
         <g filter="url(#cable-shadow)" fill="none" strokeLinecap="round">
           <path d="M -20 492 C 92 508, 172 560, 260 660" stroke="#0a0f0e" strokeWidth="15" />
@@ -111,16 +169,6 @@ const Contact = () => {
 
           <path d="M -20 554 C 68 570, 126 595, 190 660" stroke="#0a0e0d" strokeWidth="9" />
           <path d="M -20 554 C 68 570, 126 595, 190 660" stroke="#00ff88" strokeOpacity="0.22" strokeWidth="1.4" />
-        </g>
-
-        {/* Top-right cables */}
-        <g filter="url(#cable-shadow)" fill="none" strokeLinecap="round">
-          <path d="M 1460 112 C 1352 128, 1300 60, 1246 -20" stroke="#0a0f0e" strokeWidth="14" />
-          <path d="M 1460 112 C 1352 128, 1300 60, 1246 -20" stroke="#1c2622" strokeWidth="9" />
-          <path d="M 1460 110 C 1352 126, 1300 58, 1246 -22" stroke="#3b5a4d" strokeWidth="1.6" opacity="0.6" />
-
-          <path d="M 1460 68 C 1388 76, 1350 38, 1312 -18" stroke="#080c0b" strokeWidth="7" />
-          <path d="M 1460 68 C 1388 76, 1350 38, 1312 -18" stroke="#00ff88" strokeOpacity="0.25" strokeWidth="1.3" />
         </g>
 
         {/* Bottom-right cables */}
@@ -134,7 +182,7 @@ const Contact = () => {
         </g>
       </svg>
 
-      <div className="max-w-[1020px] mx-auto px-6 relative z-10">
+      <div className="w-full max-w-[1020px] mx-auto px-6 relative z-10">
         <AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 md:gap-6 items-center md:items-end">
             {/* Left Column: Dual-Monitor Retro PC Desk Setup */}
@@ -143,7 +191,7 @@ const Contact = () => {
             </div>
 
             {/* Right Column: Right-aligned Title, Subtitle, CTA & Socials */}
-            <div className="md:col-span-6 lg:col-span-5 md:self-center md:pb-20 lg:pb-24 flex flex-col items-center md:items-end text-center md:text-right">
+            <div className="md:col-span-6 lg:col-span-5 md:self-center md:pb-24 lg:pb-28 flex flex-col items-center md:items-end text-center md:text-right">
               {/* Title */}
               <h2 className="font-boldonse text-2xl sm:text-3xl lg:text-[36px] text-white mb-6 sm:mb-7 tracking-wide flex flex-col items-center md:items-end gap-3 sm:gap-4 leading-[1.35] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
                 <span className="block md:whitespace-nowrap">{t("contact.title_line1")}</span>
