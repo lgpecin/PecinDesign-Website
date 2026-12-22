@@ -1,4 +1,4 @@
-import { Home, FolderOpen, Users, Layers, Globe, LogOut, Menu, type LucideIcon } from "lucide-react";
+import { FolderOpen, Images, Globe, LogOut, Menu, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useState } from "react";
 
-export type AdminSection = "home" | "projects" | "clients" | "library";
+export type AdminSection = "portfolio" | "carousel";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -16,10 +16,8 @@ interface DashboardLayoutProps {
 }
 
 const navItems: { id: AdminSection; label: string; icon: LucideIcon }[] = [
-  { id: "home", label: "Início", icon: Home },
-  { id: "projects", label: "Projetos", icon: FolderOpen },
-  { id: "clients", label: "Clientes", icon: Users },
-  { id: "library", label: "Templates & Custos", icon: Layers },
+  { id: "portfolio", label: "Portfólio", icon: FolderOpen },
+  { id: "carousel", label: "Carrossel", icon: Images },
 ];
 
 const DashboardLayout = ({
@@ -42,7 +40,7 @@ const DashboardLayout = ({
         {/* Brand */}
         <button
           type="button"
-          onClick={() => handleSelect("home")}
+          onClick={() => handleSelect("portfolio")}
           className="flex items-center gap-3 px-2 text-left cursor-pointer group"
         >
           <img
@@ -51,7 +49,7 @@ const DashboardLayout = ({
             className="h-8 w-auto object-contain select-none"
           />
           <span className="font-boldonse text-[10px] tracking-[0.16em] text-[#CCFF00] uppercase pt-0.5">
-            Estúdio
+            Admin
           </span>
         </button>
 
@@ -118,12 +116,12 @@ const DashboardLayout = ({
         <header className="sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-[#111412] border-b border-[#1F2723] text-white">
           <button
             type="button"
-            onClick={() => handleSelect("home")}
+            onClick={() => handleSelect("portfolio")}
             className="flex items-center gap-2.5 cursor-pointer"
           >
             <img src={logo} alt="Pecin Design" className="h-7 w-auto" />
             <span className="font-boldonse text-[10px] tracking-[0.16em] text-[#CCFF00] uppercase">
-              Estúdio
+              Admin
             </span>
           </button>
 
