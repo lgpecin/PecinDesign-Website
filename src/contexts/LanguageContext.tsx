@@ -57,7 +57,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Floating
     "floating.whatsapp": "Fale no WhatsApp",
-    "floating.peek_cta": "Converse comigo para saber mais!",
+    "floating.peek_cta": "Converse comigo\npara saber mais!",
     "floating.peek_aria": "Ir até o Pecê na seção de contato",
   },
   en: {
@@ -96,7 +96,7 @@ const translations: Record<Language, Record<string, string>> = {
 
     // Floating
     "floating.whatsapp": "Chat on WhatsApp",
-    "floating.peek_cta": "Chat with me to learn more!",
+    "floating.peek_cta": "Chat with me\nto learn more!",
     "floating.peek_aria": "Jump down to Pecê in the contact section",
   },
 };

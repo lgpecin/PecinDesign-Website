@@ -8,7 +8,7 @@ interface PecePeekBuddyProps {
   hasAdminButton?: boolean;
 }
 
-const ENTER_DELAY_MS = 950;
+const ENTER_DELAY_MS = 3950;
 const ENTER_ANIM_MS = 680;
 const VISIBLE_HOLD_MS = 5600;
 const EXIT_ANIM_MS = 560;
@@ -275,30 +275,40 @@ const PecePeekBuddy = ({ hasAdminButton = false }: PecePeekBuddyProps) => {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         aria-label={t("floating.peek_aria")}
-        title={message}
+        title={message.replace("\n", " ")}
         className={`group relative flex flex-col items-start text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00ff88] ${animClass}`}
       >
-        {/* Undertale-style Speech Bubble popping above the CRT monitor */}
+        {/* Undertale-style Speech Bubble tightly proportioned to the text (no jitter while typing) */}
         <div
-          className="relative mb-1.5 ml-1 max-w-[205px] sm:max-w-[235px] bg-[#060908] border-2 border-white px-3 py-2 shadow-[0_0_0_2px_#060908,0_10px_24px_rgba(0,0,0,0.7)] group-hover:border-[#00ff88] transition-colors duration-200 animate-pece-bubble-pop"
+          className="relative mb-1.5 ml-0.5 w-fit bg-[#060908] border-2 border-white px-3 py-2 shadow-[0_0_0_2px_#060908,0_10px_24px_rgba(0,0,0,0.7)] group-hover:border-[#00ff88] transition-colors duration-200 animate-pece-bubble-pop"
           style={{ animationDelay: "180ms" }}
           aria-live="polite"
         >
-          <p className="font-mono text-[11px] sm:text-[12px] text-white leading-snug font-semibold [text-wrap:balance]">
-            <span className="text-[#00ff88] mr-1 select-none">*</span>
-            {displayedText}
-            {isTyping && (
-              <span className="inline-block w-[6px] h-[11px] bg-[#ccff00] ml-0.5 align-middle animate-pulse" />
-            )}
-          </p>
-          {/* Bubble downward tail aligned over Pecê's CRT monitor */}
+          <div className="grid">
+            {/* Invisible full-message sizer so the bubble stays snugly fitted with zero empty right space */}
+            <p
+              aria-hidden="true"
+              className="col-start-1 row-start-1 invisible whitespace-pre font-mono text-[11px] sm:text-[12px] leading-snug font-semibold pr-2"
+            >
+              <span className="mr-1">*</span>
+              {message}
+            </p>
+            <p className="col-start-1 row-start-1 whitespace-pre font-mono text-[11px] sm:text-[12px] text-white leading-snug font-semibold">
+              <span className="text-[#00ff88] mr-1 select-none">*</span>
+              {displayedText}
+              {isTyping && (
+                <span className="inline-block w-[6px] h-[11px] bg-[#ccff00] ml-0.5 align-middle animate-pulse" />
+              )}
+            </p>
+          </div>
+          {/* Bubble downward tail aligned cleanly over Pecê's CRT monitor */}
           <span
             aria-hidden="true"
-            className="absolute -bottom-[10px] left-[42px] sm:left-[54px] w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[10px] border-t-white group-hover:border-t-[#00ff88] transition-colors duration-200"
+            className="absolute -bottom-[10px] left-[46px] sm:left-[59px] w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[10px] border-t-white group-hover:border-t-[#00ff88] transition-colors duration-200"
           />
           <span
             aria-hidden="true"
-            className="absolute -bottom-[7px] left-[44px] sm:left-[56px] w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-[#060908]"
+            className="absolute -bottom-[7px] left-[48px] sm:left-[61px] w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-t-[8px] border-t-[#060908]"
           />
         </div>
 
