@@ -621,3 +621,93 @@ html.yuro-secret-mode #contact h2 {
 .animate-box-respawn {
   animation: boxRespawnPop 0.46s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+
+/* ── Peeking Pecê Computer Hop-in / Exit (Bottom-Left) ── */
+@keyframes pecePeekIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 125%, 0) rotate(-6deg) scale(0.92);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(0, -18px, 0) rotate(3deg) scale(1.04);
+  }
+  74% {
+    transform: translate3d(0, 6px, 0) rotate(-1.5deg) scale(0.98);
+  }
+  88% {
+    transform: translate3d(0, -4px, 0) rotate(0.8deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes pecePeekIdleBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes pecePeekOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) rotate(-2.5deg) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 130%, 0) rotate(5deg) scale(0.92);
+  }
+}
+
+@keyframes peceBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pece-peek-in {
+  animation: pecePeekIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-pece-peek-idle {
+  animation: pecePeekIdleBob 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-pece-peek-out {
+  animation: pecePeekOut 0.56s cubic-bezier(0.55, 0, 0.85, 0.35) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-pece-bubble-pop {
+  animation: peceBubblePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pece-peek-in,
+  .animate-pece-peek-idle,
+  .animate-pece-peek-out,
+  .animate-pece-bubble-pop {
+    animation: none !important;
+  }
+}

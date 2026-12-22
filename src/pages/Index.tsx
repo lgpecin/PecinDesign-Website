@@ -7,6 +7,7 @@ import Hero from "@/components/Hero";
 import ProjectCard from "@/components/ProjectCard";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingAdminButton from "@/components/FloatingAdminButton";
+import PecePeekBuddy from "@/components/PecePeekBuddy";
 import Lightbox from "@/components/Lightbox";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { AnimatedSection } from "@/components/AnimatedSection";
@@ -375,6 +376,7 @@ const Index = () => {
       </main>
 
       <FloatingWhatsApp />
+      <PecePeekBuddy hasAdminButton={isAdmin} />
 
       <Dialog open={selectedProject !== null} onOpenChange={() => setSelectedProject(null)}>
         <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto duration-300">
